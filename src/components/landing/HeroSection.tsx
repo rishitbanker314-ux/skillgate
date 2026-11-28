@@ -38,9 +38,9 @@ export function HeroSection({
         </ParallaxLayer>
       </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left: Editorial Copy & CTAs */}
-        <ParallaxLayer speed={-0.03} className="space-y-6 lg:col-span-6">
+        <div className="min-w-0 space-y-6 lg:col-span-6">
           <FadeIn delayMs={150} durationMs={500}>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#ded3c2] bg-[#fbf8f2] px-3 py-1 text-xs font-medium text-[#756b60]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#737843]" />
@@ -78,10 +78,10 @@ export function HeroSection({
               Skills. Practice. Applications. Progress.
             </p>
           </FadeIn>
-        </ParallaxLayer>
+        </div>
 
         {/* Right: Animated Warm Editorial Dashboard Preview */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <HeroDashboardPreview metrics={previewMetrics} />
         </div>
       </div>

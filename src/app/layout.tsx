@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
-import { SqlInspectorDrawer } from "@/components/inspector/SqlInspectorDrawer";
 import { SqlInspectorProvider } from "@/components/inspector/SqlInspectorProvider";
 import "./globals.css";
 
@@ -37,10 +36,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${newsreader.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#f7f1e8] text-[#2c241f]">
-        <SqlInspectorProvider>
-          {children}
-          <SqlInspectorDrawer />
-        </SqlInspectorProvider>
+        <SqlInspectorProvider>{children}</SqlInspectorProvider>
       </body>
     </html>
   );

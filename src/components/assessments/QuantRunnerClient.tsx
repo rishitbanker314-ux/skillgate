@@ -446,7 +446,7 @@ export function QuantRunnerClient({
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="space-y-5 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-8">
+        <section className="min-w-0 space-y-5 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ded3c2] pb-3">
             <span className="font-mono text-xs font-semibold text-[#b9572d]">
               Question {currentIdx + 1} of {questions.length}
@@ -564,7 +564,7 @@ export function QuantRunnerClient({
           </div>
         </section>
 
-        <aside className="space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-4">
+        <aside className="min-w-0 space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold tracking-wider text-[#756b60] uppercase">
               Question Palette

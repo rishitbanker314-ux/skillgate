@@ -478,7 +478,7 @@ export function CodingRunnerClient({
       )}
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-5">
+        <section className="min-w-0 space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ded3c2] pb-3">
             <span className="font-mono text-xs font-semibold text-[#b9572d]">
               Problem #{problem.question_id}
@@ -561,7 +561,7 @@ export function CodingRunnerClient({
           </div>
         </section>
 
-        <section className="space-y-4 lg:col-span-7">
+        <section className="min-w-0 space-y-4 lg:col-span-7">
           <div className="overflow-hidden rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ded3c2] bg-[#eee6d7]/75 px-4 py-2.5">
               <div className="flex items-center gap-1.5">

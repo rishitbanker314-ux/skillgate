@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { SqlInspectorDrawer } from "@/components/inspector/SqlInspectorDrawer";
 import { NavbarServer } from "@/components/layout/NavbarServer";
 import { NavbarFallback } from "@/components/layout/TopNavbar";
 
@@ -12,7 +13,10 @@ export default function WorkspaceLayout({
       <Suspense fallback={<NavbarFallback />}>
         <NavbarServer />
       </Suspense>
-      <div className="flex flex-1 flex-col pb-16 lg:pl-60">{children}</div>
+      <div className="flex w-full min-w-0 flex-1 flex-col overflow-x-clip pb-16 lg:pl-60">
+        {children}
+      </div>
+      <SqlInspectorDrawer />
     </>
   );
 }

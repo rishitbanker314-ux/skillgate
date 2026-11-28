@@ -74,12 +74,12 @@ export function LandingPage({
   searchParams: Promise<{ auth_error?: string }>;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f1e8] text-[#2c241f]">
+    <div className="flex min-h-screen w-full min-w-0 flex-col overflow-x-clip bg-[#f7f1e8] text-[#2c241f]">
       <Suspense fallback={<LandingNavbar session={null} />}>
         <LandingNavbarLoader />
       </Suspense>
 
-      <main className="flex-1">
+      <main className="w-full min-w-0 flex-1 overflow-x-clip">
         <HeroSection
           previewMetrics={REPRESENTATIVE_PREVIEW}
           ctaSlot={

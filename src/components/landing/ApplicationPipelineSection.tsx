@@ -111,7 +111,7 @@ export function ApplicationPipelineSection({
               {/* Mobile Timeline Node */}
               <span
                 aria-hidden="true"
-                className={`absolute top-6 -left-[22px] h-3 w-3 rounded-full ring-4 ring-[#f7f1e8] lg:hidden ${stage.dotClass}`}
+                className={`absolute top-6 -left-[21px] h-3 w-3 rounded-full ring-4 ring-[#f7f1e8] lg:hidden ${stage.dotClass}`}
               />
 
               <div className="flex h-full flex-col justify-between rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">

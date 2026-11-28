@@ -64,19 +64,8 @@ export function HeroDashboardPreview({
 
   return (
     <div
-      className="rounded-3xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-md sm:p-6"
-      style={
-        reduced
-          ? undefined
-          : {
-              opacity: isShown ? 1 : 0,
-              transform: isShown
-                ? "translate3d(0, 0, 0)"
-                : "translate3d(0, 22px, 0)",
-              transition:
-                "opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) 450ms, transform 750ms cubic-bezier(0.22, 1, 0.36, 1) 450ms",
-            }
-      }
+      className="skillgate-hero-enter w-full min-w-0 rounded-3xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-md sm:p-6"
+      style={reduced ? undefined : { animationDelay: "350ms" }}
     >
       {/* Top Preview Window Header */}
       <div className="flex items-center justify-between border-b border-[#ded3c2]/80 pb-3.5">
@@ -202,7 +191,7 @@ export function HeroDashboardPreview({
         <p className="text-xs font-semibold text-[#2c241f]">
           Internship Pipeline
         </p>
-        <div className="mt-3 grid grid-cols-5 items-end gap-1.5">
+        <div className="mt-3 grid grid-cols-2 items-end gap-2.5 sm:grid-cols-5 sm:gap-1.5">
           {stages.map((stage, idx) => (
             <div
               key={stage.label}

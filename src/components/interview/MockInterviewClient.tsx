@@ -652,7 +652,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
 
       {!hasStarted ? (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="space-y-5 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
+          <section className="min-w-0 space-y-5 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
             {!isOfficial ? (
               <div className="space-y-4">
                 <div>
@@ -791,7 +791,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
             </button>
           </section>
 
-          <aside className="space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-5">
+          <aside className="min-w-0 space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-5">
             <h2 className="text-xs font-semibold tracking-wider text-[#756b60] uppercase">
               How It Works
             </h2>

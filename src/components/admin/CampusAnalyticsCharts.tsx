@@ -76,7 +76,7 @@ export function CampusAnalyticsCharts({
 
   return (
     <section className="grid gap-6 lg:grid-cols-12">
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
+      <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
         <div>
           <h2 className="font-serif text-xl font-medium text-[#2c241f]">
             Top Demanded vs. Missing Skills
@@ -144,7 +144,7 @@ export function CampusAnalyticsCharts({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-5">
+      <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-5">
         <div>
           <h2 className="font-serif text-xl font-medium text-[#2c241f]">
             Rejection Reason Breakdown

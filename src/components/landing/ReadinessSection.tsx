@@ -34,7 +34,7 @@ export function ReadinessSection({
   return (
     <section className="border-y border-[#ded3c2]/80 bg-[#eee6d7]/40 px-4 py-20 sm:px-8 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
-        <RevealOnScroll className="space-y-4 lg:col-span-5">
+        <RevealOnScroll className="min-w-0 space-y-4 lg:col-span-5">
           <p className="text-xs font-semibold tracking-wider text-[#b9572d] uppercase">
             Readiness Clarity
           </p>
@@ -58,7 +58,7 @@ export function ReadinessSection({
           </div>
         </RevealOnScroll>
 
-        <RevealOnScroll delayMs={120} className="lg:col-span-7">
+        <RevealOnScroll delayMs={120} className="min-w-0 lg:col-span-7">
           <div
             ref={ref}
             className="rounded-3xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs sm:p-8"

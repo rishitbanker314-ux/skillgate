@@ -71,10 +71,11 @@ export function SqlInspectorDrawer() {
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#c2c8a3] bg-[#d9ddc2] text-[#535931]">
             <Database className="h-3.5 w-3.5" />
           </span>
-          <span className="text-xs font-semibold tracking-wide text-[#2c241f] sm:text-sm">
-            SQL &amp; Trigger Inspector
+          <span className="truncate text-xs font-semibold tracking-wide text-[#2c241f] sm:text-sm">
+            SQL <span className="hidden sm:inline">&amp; Trigger </span>
+            Inspector
           </span>
-          <span className="rounded-full border border-[#ded3c2] bg-[#eee6d7] px-2 py-0.5 font-mono text-[11px] text-[#756b60]">
+          <span className="shrink-0 rounded-full border border-[#ded3c2] bg-[#eee6d7] px-2 py-0.5 font-mono text-[11px] text-[#756b60]">
             {events.length} {events.length === 1 ? "event" : "events"}
           </span>
           {latestEvent && (

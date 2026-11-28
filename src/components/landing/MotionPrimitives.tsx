@@ -31,6 +31,12 @@ export function useInViewOnce(threshold = 0.18) {
     const el = ref.current;
     if (!el) return;
 
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+      const id = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(id);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -41,7 +47,7 @@ export function useInViewOnce(threshold = 0.18) {
           }
         }
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "0px 0px -20px 0px" }
     );
 
     observer.observe(el);
@@ -67,24 +73,13 @@ export function FadeIn({
   className?: string;
 }) {
   const reduced = usePrefersReducedMotion();
-  const [mounted, setMounted] = useState(false);
+  void yOffset;
+  void blur;
 
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
-  const shown = reduced || mounted;
   const style: CSSProperties = reduced
     ? {}
     : {
-        opacity: shown ? 1 : 0,
-        transform: shown ? "translate3d(0, 0, 0)" : `translate3d(0, ${yOffset}px, 0)`,
-        filter: blur ? (shown ? "blur(0px)" : "blur(4px)") : undefined,
-        transitionProperty: blur ? "opacity, transform, filter" : "opacity, transform",
-        transitionDuration: `${durationMs}ms`,
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-        transitionDelay: `${delayMs}ms`,
+        animation: `skillgate-hero-rise ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms both`,
       };
 
   return (

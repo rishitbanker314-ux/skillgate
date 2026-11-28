@@ -9,7 +9,12 @@ function MarqueeHalf() {
   return (
     <div className="flex shrink-0 items-center">
       {[0, 1].map((dup) => (
-        <div key={dup} className="flex shrink-0 items-center gap-6 pr-6">
+        <div
+          key={dup}
+          className={`flex shrink-0 items-center gap-6 pr-6 ${
+            dup === 1 ? "motion-reduce:hidden" : ""
+          }`}
+        >
           {ITEMS.map((item) => (
             <span
               key={`${dup}-${item.text}`}
@@ -34,7 +39,7 @@ export function MarqueeSection() {
   return (
     <section
       aria-label="SkillGate Highlights"
-      className="skillgate-marquee-container overflow-hidden border-y border-[#ded3c2] bg-[#fbf8f2] py-3.5"
+      className="skillgate-marquee-container w-full max-w-full overflow-hidden border-y border-[#ded3c2] bg-[#fbf8f2] py-3.5"
     >
       <div className="skillgate-marquee-track motion-reduce:mx-auto motion-reduce:w-full motion-reduce:justify-center motion-reduce:px-4">
         <MarqueeHalf />

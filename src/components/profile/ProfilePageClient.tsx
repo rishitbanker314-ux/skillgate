@@ -354,7 +354,7 @@ export function ProfilePageClient({
       {/* Editable Profile & Links Form */}
       <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-12">
         {/* Core Information Card */}
-        <section className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
+        <section className="min-w-0 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
           <div className="mb-5 flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eee6d7] text-[#b9572d]">
               <User className="h-4 w-4" />
@@ -673,7 +673,7 @@ export function ProfilePageClient({
         {/* Dedicated Links Section */}
         <section
           id="links"
-          className="flex flex-col justify-between rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-5"
+          className="flex min-w-0 flex-col justify-between rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-5"
         >
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">

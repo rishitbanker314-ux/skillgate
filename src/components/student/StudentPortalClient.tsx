@@ -78,7 +78,7 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="min-w-0 lg:col-span-4">
           <ProfileSkillsCard
             student={data.student}
             email={data.session?.email ?? null}
@@ -89,7 +89,7 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
           />
         </div>
 
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           <div
             role="tablist"
             aria-label="Student Portal Sections"

@@ -222,7 +222,7 @@ export function OverviewDashboard({ data }: { data: OverviewDashboardData }) {
       {/* Main 2-Column Editorial Grid */}
       <section className="grid gap-6 lg:grid-cols-12">
         {/* Left Column */}
-        <div className="space-y-6 lg:col-span-7">
+        <div className="min-w-0 space-y-6 lg:col-span-7">
           {/* Readiness Progress */}
           <div className="space-y-3">
             <h2 className="text-base font-semibold text-[#2c241f]">
@@ -327,7 +327,7 @@ export function OverviewDashboard({ data }: { data: OverviewDashboardData }) {
               Internship Pipeline
             </h2>
 
-            <div className="mt-4 grid grid-cols-5 items-end gap-1.5">
+            <div className="mt-4 grid grid-cols-2 items-end gap-3 sm:grid-cols-5 sm:gap-1.5">
               {pipelineStages.map((stage) => (
                 <div key={stage.label} className="space-y-2">
                   <div>
@@ -350,7 +350,7 @@ export function OverviewDashboard({ data }: { data: OverviewDashboardData }) {
         </div>
 
         {/* Right Column */}
-        <div className="space-y-6 lg:col-span-5">
+        <div className="min-w-0 space-y-6 lg:col-span-5">
           {/* Upcoming Mock Interview / Next Round */}
           <div className="space-y-3">
             <h2 className="text-base font-semibold text-[#2c241f]">
@@ -430,7 +430,7 @@ export function OverviewDashboard({ data }: { data: OverviewDashboardData }) {
                         timelineDots[idx % timelineDots.length]
                       }`}
                     />
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-[#2c241f]">
                         {log.action} on{" "}
                         <span className="font-mono font-medium text-[#737843]">

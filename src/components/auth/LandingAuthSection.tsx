@@ -83,10 +83,10 @@ export async function LandingAuthSection({
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <DemoRoleSwitcher activeSession={session} />
         </div>
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <GoogleSignInCard
             initialAuthError={authError}
             activeSession={session}
