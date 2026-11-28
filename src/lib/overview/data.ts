@@ -1,6 +1,7 @@
 import { getActiveSession } from "@/lib/auth/session";
 import { createTraceEvent } from "@/lib/inspector/trace";
 import { getExtendedProfile } from "@/lib/profile/store";
+import { getMasterSkillsCatalog } from "@/lib/skills/catalog";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ExtendedProfileData, SkillGateSession } from "@/types/auth";
 import type { AuditLogRow } from "@/types/database";
@@ -56,7 +57,7 @@ export async function loadOverviewDashboardData(): Promise<OverviewDashboardData
   const studentId = isStudent ? session.userId : null;
 
   const [
-    masterSkillsRes,
+    masterSkillsCatalog,
     openInternshipsRes,
     appsRes,
     mockSessionsRes,
@@ -65,7 +66,7 @@ export async function loadOverviewDashboardData(): Promise<OverviewDashboardData
     auditRes,
     extendedProfile,
   ] = await Promise.all([
-    admin.from("skills").select("skill_id", { count: "exact", head: true }),
+    getMasterSkillsCatalog(),
     admin
       .from("internships")
       .select("internship_id, title, companies(company_name)")
@@ -118,7 +119,7 @@ export async function loadOverviewDashboardData(): Promise<OverviewDashboardData
     session ? getExtendedProfile(session.userId) : Promise.resolve(null),
   ]);
 
-  const masterSkillsCount = masterSkillsRes.count ?? 0;
+  const masterSkillsCount = masterSkillsCatalog.length;
   const openInternships = openInternshipsRes.data ?? [];
   const apps = appsRes.data ?? [];
   const mockSessions = mockSessionsRes.data ?? [];

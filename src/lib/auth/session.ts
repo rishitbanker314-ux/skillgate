@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getExtendedProfile } from "@/lib/profile/store";
+import { cache } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { UserRole } from "@/types/database";
@@ -45,7 +45,7 @@ function parseSessionCookie(raw: string | undefined): SkillGateSession | null {
 }
 
 /**
- * Resolves display metadata for a user_id + role from students, companies, or extended profile.
+ * Resolves display metadata for a user_id + role from students or companies.
  */
 export async function resolveProfileSummary(
   userId: string,
@@ -59,7 +59,6 @@ export async function resolveProfileSummary(
   avatarUrl: string | null;
 }> {
   const admin = createAdminClient();
-  const extended = await getExtendedProfile(userId);
 
   if (role === "student") {
     const { data } = await admin
@@ -70,10 +69,11 @@ export async function resolveProfileSummary(
 
     if (data) {
       return {
-        displayName: data.full_name || fallbackFullName || fallbackEmail.split("@")[0],
+        displayName:
+          data.full_name || fallbackFullName || fallbackEmail.split("@")[0],
         subtitle: `${data.department} • Sem ${data.semester} • CGPA ${data.cgpa}`,
         queriedTable: "students",
-        avatarUrl: extended?.avatarUrl ?? null,
+        avatarUrl: null,
       };
     }
   }
@@ -87,112 +87,143 @@ export async function resolveProfileSummary(
 
     if (data) {
       return {
-        displayName: extended?.fullName?.trim() || data.company_name,
+        displayName: fallbackFullName?.trim() || data.company_name,
         subtitle: `${data.company_name} • ${data.industry} • ${data.location}`,
         queriedTable: "companies",
-        avatarUrl: extended?.avatarUrl ?? null,
+        avatarUrl: null,
       };
     }
   }
 
   return {
     displayName:
-      extended?.fullName?.trim() ||
       fallbackFullName?.trim() ||
       (role === "admin"
         ? "Placement Admin"
         : fallbackEmail.split("@")[0] || fallbackEmail),
     subtitle:
-      extended?.headline?.trim() ||
-      (role === "admin"
+      role === "admin"
         ? "Campus Verification & Audit Oversight"
-        : fallbackEmail),
+        : fallbackEmail,
     queriedTable: "users",
-    avatarUrl: extended?.avatarUrl ?? null,
+    avatarUrl: null,
   };
 }
 
 /**
- * Reads the active SkillGate session:
- * 1. If a real Supabase Auth user is signed in (`supabase.auth.getUser()`),
- *    resolves using their `user.id` (synced into public.users & public.students
- *    by the `on_auth_user_created` trigger).
- * 2. Otherwise falls back cleanly to the cookie-based Demo Role Switcher.
- *
- * Must be called inside a dynamic context (e.g., behind <Suspense> with cacheComponents).
+ * Reads the active SkillGate session, memoized per React render pass via `cache()`:
+ * 1. If a real Supabase Auth cookie (`sb-*`) is present and `supabase.auth.getUser()`
+ *    succeeds, resolves role + profile in parallel.
+ * 2. Otherwise falls back immediately to the HTTP-only Demo Role Switcher cookie.
  */
-export async function getActiveSession(): Promise<SkillGateSession | null> {
-  try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+export const getActiveSession = cache(
+  async (): Promise<SkillGateSession | null> => {
+    const cookieStore = await cookies();
+    const hasSupabaseCookie = cookieStore
+      .getAll()
+      .some((cookie) => cookie.name.startsWith("sb-"));
 
-    if (user) {
-      const email = user.email ?? `${user.id}@skillgate.local`;
-      const metaFullName =
-        (typeof user.user_metadata?.full_name === "string" &&
-          user.user_metadata.full_name.trim()) ||
-        (typeof user.user_metadata?.name === "string" &&
-          user.user_metadata.name.trim()) ||
-        null;
-      const metaAvatar =
-        (typeof user.user_metadata?.avatar_url === "string" &&
-          user.user_metadata.avatar_url.trim()) ||
-        (typeof user.user_metadata?.picture === "string" &&
-          user.user_metadata.picture.trim()) ||
-        null;
+    if (hasSupabaseCookie) {
+      try {
+        const supabase = await createClient();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
 
-      const admin = createAdminClient();
-      const { data: appUser } = await admin
-        .from("users")
-        .select("user_id, email, role")
-        .eq("user_id", user.id)
-        .maybeSingle();
+        if (user) {
+          const email = user.email ?? `${user.id}@skillgate.local`;
+          const metaFullName =
+            (typeof user.user_metadata?.full_name === "string" &&
+              user.user_metadata.full_name.trim()) ||
+            (typeof user.user_metadata?.name === "string" &&
+              user.user_metadata.name.trim()) ||
+            null;
+          const metaAvatar =
+            (typeof user.user_metadata?.avatar_url === "string" &&
+              user.user_metadata.avatar_url.trim()) ||
+            (typeof user.user_metadata?.picture === "string" &&
+              user.user_metadata.picture.trim()) ||
+            null;
+          const metaRole = isValidRole(user.user_metadata?.role)
+            ? user.user_metadata.role
+            : null;
 
-      const role: UserRole =
-        appUser && isValidRole(appUser.role) ? appUser.role : "student";
-      const profile = await resolveProfileSummary(
-        user.id,
-        role,
-        email,
-        metaFullName
-      );
+          const admin = createAdminClient();
+          const [appUserRes, studentRes, companyRes] = await Promise.all([
+            admin
+              .from("users")
+              .select("user_id, email, role")
+              .eq("user_id", user.id)
+              .maybeSingle(),
+            metaRole === "recruiter" || metaRole === "admin"
+              ? Promise.resolve({ data: null })
+              : admin
+                  .from("students")
+                  .select("full_name, department, semester, cgpa")
+                  .eq("student_id", user.id)
+                  .maybeSingle(),
+            metaRole === "recruiter"
+              ? admin
+                  .from("companies")
+                  .select("company_name, industry, location")
+                  .eq("company_id", user.id)
+                  .maybeSingle()
+              : Promise.resolve({ data: null }),
+          ]);
 
-      return {
-        userId: user.id,
-        email,
-        role,
-        displayName: profile.displayName,
-        subtitle: profile.subtitle,
-        authMode: "supabase",
-        avatarUrl: profile.avatarUrl ?? metaAvatar,
-      };
+          const role: UserRole =
+            appUserRes.data && isValidRole(appUserRes.data.role)
+              ? appUserRes.data.role
+              : metaRole ?? "student";
+
+          let displayName =
+            metaFullName ||
+            (role === "admin"
+              ? "Placement Admin"
+              : email.split("@")[0] || email);
+          let subtitle =
+            role === "admin"
+              ? "Campus Verification & Audit Oversight"
+              : email;
+
+          if (role === "student" && studentRes.data) {
+            displayName = studentRes.data.full_name || displayName;
+            subtitle = `${studentRes.data.department} • Sem ${studentRes.data.semester} • CGPA ${studentRes.data.cgpa}`;
+          } else if (role === "recruiter") {
+            const comp =
+              companyRes.data ??
+              (
+                await admin
+                  .from("companies")
+                  .select("company_name, industry, location")
+                  .eq("company_id", user.id)
+                  .maybeSingle()
+              ).data;
+            if (comp) {
+              displayName = metaFullName || comp.company_name;
+              subtitle = `${comp.company_name} • ${comp.industry} • ${comp.location}`;
+            }
+          }
+
+          return {
+            userId: user.id,
+            email,
+            role,
+            displayName,
+            subtitle,
+            authMode: "supabase",
+            avatarUrl: metaAvatar,
+          };
+        }
+      } catch {
+        // Ignore Supabase client errors and fall back to demo cookie session
+      }
     }
-  } catch {
-    // Ignore Supabase client errors and fall back to demo cookie session
-  }
 
-  const cookieStore = await cookies();
-  const cookieSession = parseSessionCookie(
-    cookieStore.get(SESSION_COOKIE_NAME)?.value
-  );
-
-  if (cookieSession) {
-    // Refresh displayName/avatar in case user edited their profile
-    const refreshed = await resolveProfileSummary(
-      cookieSession.userId,
-      cookieSession.role,
-      cookieSession.email,
-      cookieSession.displayName
+    const cookieSession = parseSessionCookie(
+      cookieStore.get(SESSION_COOKIE_NAME)?.value
     );
-    return {
-      ...cookieSession,
-      displayName: refreshed.displayName,
-      subtitle: refreshed.subtitle,
-      avatarUrl: refreshed.avatarUrl ?? cookieSession.avatarUrl ?? null,
-    };
-  }
 
-  return null;
-}
+    return cookieSession ?? null;
+  }
+);

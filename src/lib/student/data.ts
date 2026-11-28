@@ -1,6 +1,7 @@
 import { getActiveSession } from "@/lib/auth/session";
 import { createTraceEvent } from "@/lib/inspector/trace";
 import { getExtendedProfile } from "@/lib/profile/store";
+import { getMasterSkillsCatalog } from "@/lib/skills/catalog";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ExtendedProfileData, SkillGateSession } from "@/types/auth";
 import type {
@@ -78,7 +79,7 @@ export async function loadStudentPortalData(): Promise<StudentPortalData> {
 
   const [
     studentRes,
-    skillsRes,
+    masterSkills,
     studentSkillsRes,
     certsRes,
     scansRes,
@@ -87,7 +88,7 @@ export async function loadStudentPortalData(): Promise<StudentPortalData> {
     extendedProfile,
   ] = await Promise.all([
     admin.from("students").select("*").eq("student_id", studentId).maybeSingle(),
-    admin.from("skills").select("*").order("skill_id", { ascending: true }),
+    getMasterSkillsCatalog(),
     admin
       .from("student_skills")
       .select("student_id, skill_id, proficiency, is_verified, skills(skill_name, category)")
@@ -118,7 +119,6 @@ export async function loadStudentPortalData(): Promise<StudentPortalData> {
   ]);
 
   const student = studentRes.data ?? null;
-  const masterSkills = skillsRes.data ?? [];
 
   const studentSkills: StudentSkillWithMeta[] = (studentSkillsRes.data ?? []).map(
     (row) => {

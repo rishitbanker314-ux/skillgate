@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getActiveSession } from "@/lib/auth/session";
+import { cookies } from "next/headers";
+import { getActiveSession, SESSION_COOKIE_NAME } from "@/lib/auth/session";
 import { createTraceEvent } from "@/lib/inspector/trace";
 import {
   normalizeProfileUrl,
@@ -213,6 +214,31 @@ export async function saveProfileAction(
       github_url: githubUrl || undefined,
       linkedin_url: linkedinUrl || undefined,
     });
+
+    if (session.authMode !== "supabase") {
+      const cookieStore = await cookies();
+      const updatedSubtitle =
+        session.role === "student"
+          ? `${(input.department ?? "ICT").trim().toUpperCase()} • Sem ${Number(input.semester ?? 6)} • CGPA ${Number(input.cgpa ?? 8).toFixed(2)}`
+          : session.role === "recruiter"
+            ? `${(input.companyName ?? session.displayName).trim()} • ${(input.industry ?? "").trim()} • ${(input.location ?? "").trim()}`
+            : (input.headline ?? "").trim() || session.subtitle;
+
+      cookieStore.set(
+        SESSION_COOKIE_NAME,
+        JSON.stringify({
+          ...session,
+          displayName: fullName,
+          subtitle: updatedSubtitle,
+        }),
+        {
+          httpOnly: true,
+          sameSite: "lax",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 7,
+        }
+      );
+    }
 
     dbTrace.push(
       createTraceEvent(

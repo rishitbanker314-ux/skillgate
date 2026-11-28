@@ -1,5 +1,6 @@
 import { getActiveSession } from "@/lib/auth/session";
 import { createTraceEvent } from "@/lib/inspector/trace";
+import { getMasterSkillsCatalog } from "@/lib/skills/catalog";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { SkillGateSession } from "@/types/auth";
 import type {
@@ -46,14 +47,14 @@ export async function loadRecruiterPortalData(): Promise<RecruiterPortalData> {
   const admin = createAdminClient();
   const companyId = session.userId;
 
-  const [companyRes, skillsRes, internshipsRes, leaderboardRes] =
+  const [companyRes, masterSkills, internshipsRes, leaderboardRes] =
     await Promise.all([
       admin
         .from("companies")
         .select("*")
         .eq("company_id", companyId)
         .maybeSingle(),
-      admin.from("skills").select("*").order("skill_id", { ascending: true }),
+      getMasterSkillsCatalog(),
       admin
         .from("internships")
         .select("*, internship_skills(skill_id, is_mandatory, weight, skills(skill_name))")
@@ -67,7 +68,6 @@ export async function loadRecruiterPortalData(): Promise<RecruiterPortalData> {
     ]);
 
   const company = companyRes.data ?? null;
-  const masterSkills = skillsRes.data ?? [];
 
   const internships: InternshipWithSkills[] = (internshipsRes.data ?? []).map(
     (row) => {

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type {
   ExtendedProfileData,
@@ -70,7 +71,7 @@ export function normalizeProfileUrl(
   return parsed.toString();
 }
 
-export async function getExtendedProfile(
+export const getExtendedProfile = cache(async function getExtendedProfile(
   userId: string
 ): Promise<ExtendedProfileData | null> {
   try {
@@ -89,7 +90,7 @@ export async function getExtendedProfile(
   } catch {
     return null;
   }
-}
+});
 
 export async function saveExtendedProfile(
   userId: string,
