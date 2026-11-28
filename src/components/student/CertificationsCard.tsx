@@ -89,17 +89,17 @@ export function CertificationsCard({
   };
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+    <section className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f3ead8] text-[#8c6223]">
             <Award className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="font-serif text-lg font-medium text-[#2c241f]">
               Certifications Upload &amp; Skill Verification
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-[#756b60]">
               Upload proof to the{" "}
               <code className="font-mono">certificates</code> bucket. Admin
               approval triggers automatic skill verification (+10% match boost).
@@ -107,7 +107,7 @@ export function CertificationsCard({
           </div>
         </div>
 
-        <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+        <span className="rounded-full border border-[#ded3c2] bg-[#eee6d7] px-2.5 py-0.5 font-mono text-[11px] text-[#756b60]">
           {certifications.length} uploaded
         </span>
       </div>
@@ -117,7 +117,7 @@ export function CertificationsCard({
           <div>
             <label
               htmlFor="cert-skill-id"
-              className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="mb-1 block text-xs font-medium text-[#756b60]"
             >
               Skill to Verify
             </label>
@@ -126,7 +126,7 @@ export function CertificationsCard({
               required
               value={skillId}
               onChange={(e) => setSkillId(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+              className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
             >
               {masterSkills.map((skill) => (
                 <option key={skill.skill_id} value={skill.skill_id}>
@@ -139,7 +139,7 @@ export function CertificationsCard({
           <div>
             <label
               htmlFor="cert-title"
-              className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="mb-1 block text-xs font-medium text-[#756b60]"
             >
               Certificate Title
             </label>
@@ -150,14 +150,14 @@ export function CertificationsCard({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="PostgreSQL Database Administration"
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+              className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
             />
           </div>
 
           <div>
             <label
               htmlFor="cert-issuer"
-              className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="mb-1 block text-xs font-medium text-[#756b60]"
             >
               Issuer
             </label>
@@ -168,14 +168,14 @@ export function CertificationsCard({
               value={issuer}
               onChange={(e) => setIssuer(e.target.value)}
               placeholder="Coursera / AWS / Meta"
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+              className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
             />
           </div>
 
           <div>
             <label
               htmlFor="cert-credential-url"
-              className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="mb-1 block text-xs font-medium text-[#756b60]"
             >
               Credential URL (optional)
             </label>
@@ -185,7 +185,7 @@ export function CertificationsCard({
               value={credentialUrl}
               onChange={(e) => setCredentialUrl(e.target.value)}
               placeholder="https://coursera.org/verify/..."
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+              className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
             />
           </div>
         </div>
@@ -193,7 +193,7 @@ export function CertificationsCard({
         <div>
           <label
             htmlFor="cert-file"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Certificate File (PDF, PNG, JPEG, or WebP • Max 5 MB)
           </label>
@@ -204,16 +204,16 @@ export function CertificationsCard({
             accept=".pdf,.png,.jpg,.jpeg,.webp"
             required
             onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
-            className="block w-full cursor-pointer rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs text-zinc-700 file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-zinc-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:file:bg-zinc-100 dark:file:text-zinc-900"
+            className="block w-full cursor-pointer rounded-xl border border-[#ded3c2] bg-[#f7f1e8] px-3 py-2 text-xs text-[#756b60] file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#2c241f] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#fbf8f2] hover:file:bg-[#40352e]"
           />
         </div>
 
         {feedback && (
           <p
-            className={`rounded-lg border px-3 py-2 text-xs ${
+            className={`rounded-xl border px-3 py-2 text-xs ${
               feedback.type === "err"
-                ? "border-red-300 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
-                : "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+                : "border-[#c2c8a3] bg-[#d9ddc2]/60 text-[#535931]"
             }`}
           >
             {feedback.text}
@@ -223,7 +223,7 @@ export function CertificationsCard({
         <button
           type="submit"
           disabled={isUploading}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#b9572d] px-4 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f] disabled:opacity-50"
         >
           {isUploading ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -234,13 +234,13 @@ export function CertificationsCard({
         </button>
       </form>
 
-      <div className="mt-6 border-t border-zinc-200 pt-5 dark:border-zinc-800">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+      <div className="mt-6 border-t border-[#ded3c2] pt-5">
+        <h3 className="text-xs font-semibold tracking-wider text-[#756b60] uppercase">
           Uploaded Certificates
         </h3>
 
         {certifications.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-dashed border-zinc-300 px-4 py-6 text-center text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+          <p className="mt-3 rounded-xl border border-dashed border-[#ded3c2] px-4 py-6 text-center text-xs text-[#756b60]">
             No certifications uploaded yet.
           </p>
         ) : (
@@ -250,22 +250,22 @@ export function CertificationsCard({
               return (
                 <div
                   key={cert.cert_id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/60"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 p-3.5"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="text-sm font-semibold text-[#2c241f]">
                         {cert.title}
                       </span>
                       <StatusPill label={badge.label} tone={badge.tone} />
                     </div>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                      <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                    <p className="text-xs text-[#756b60]">
+                      <span className="font-medium text-[#2c241f]">
                         {cert.issuer}
                       </span>{" "}
                       • Skill:{" "}
-                      <span className="inline-flex items-center gap-1 font-medium text-zinc-800 dark:text-zinc-200">
-                        <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                      <span className="inline-flex items-center gap-1 font-medium text-[#2c241f]">
+                        <ShieldCheck className="h-3 w-3 text-[#737843]" />
                         {cert.skill_name}
                       </span>
                     </p>
@@ -276,7 +276,7 @@ export function CertificationsCard({
                       href={cert.file_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2.5 py-1 font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      className="inline-flex items-center gap-1 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-2.5 py-1 font-medium text-[#2c241f] transition hover:bg-[#eee6d7]"
                     >
                       <span>File</span>
                       <ExternalLink className="h-3 w-3" />
@@ -286,7 +286,7 @@ export function CertificationsCard({
                         href={cert.credential_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2.5 py-1 font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                        className="inline-flex items-center gap-1 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-2.5 py-1 font-medium text-[#2c241f] transition hover:bg-[#eee6d7]"
                       >
                         <span>Verify Link</span>
                         <ExternalLink className="h-3 w-3" />

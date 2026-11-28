@@ -94,7 +94,6 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
     () => false
   );
 
-  // Practice role configuration
   const practiceOptions = !isOfficial ? context.roleOptions : [];
   const [selectedInternshipId, setSelectedInternshipId] = useState<string>(
     practiceOptions[0]?.internship_id ?? "custom"
@@ -103,7 +102,6 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
     PRACTICE_CUSTOM_ROLES[0].title
   );
 
-  // Live conversation state
   const [hasStarted, setHasStarted] = useState(false);
   const [transcript, setTranscript] = useState<TranscriptMessage[]>([]);
   const [questionNumber, setQuestionNumber] = useState(0);
@@ -116,7 +114,6 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
     );
   const [showTranscriptReview, setShowTranscriptReview] = useState(false);
 
-  // Web Speech API state
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
@@ -133,17 +130,17 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
 
   if (isOfficial && (!application || context.error)) {
     return (
-      <main className="mx-auto w-full max-w-4xl flex-1 space-y-4 px-4 py-10 sm:px-6">
-        <div className="rounded-2xl border border-red-300 bg-red-50 p-6 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200">
-          <h1 className="text-base font-semibold">
+      <main className="mx-auto w-full max-w-4xl flex-1 space-y-4 px-4 py-10 sm:px-8">
+        <div className="rounded-2xl border border-[#dfc0b2] bg-[#f6e4dc] p-6 text-sm text-[#93401f]">
+          <h1 className="font-serif text-xl font-medium">
             Unable to Load AI Mock Interview
           </h1>
-          <p className="mt-1 text-xs opacity-90">
+          <p className="mt-1 text-xs">
             {context.error ?? "Application context could not be resolved."}
           </p>
           <Link
             href="/student"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#b9572d] px-3.5 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Return to Student Portal
@@ -240,7 +237,9 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
       }
 
       if (!res.ok || !payload.ok || !payload.transcript) {
-        setErrorMessage(payload.error ?? "Failed to initialize Gemini interview.");
+        setErrorMessage(
+          payload.error ?? "Failed to initialize Gemini interview."
+        );
         return;
       }
 
@@ -332,7 +331,6 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
     setShowTranscriptReview(false);
   };
 
-  // Completed Result & Rubric Screen
   if (completedResult) {
     const outcome = completedResult.officialOutcome;
     const statusBadge = outcome
@@ -340,11 +338,11 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
       : null;
 
     return (
-      <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-6">
+      <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/student"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#756b60] transition hover:text-[#2c241f]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Student Portal
@@ -354,43 +352,42 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
           )}
         </div>
 
-        {/* Top Verdict Banner */}
         <section
-          className={`rounded-2xl border p-6 shadow-sm ${
+          className={`rounded-2xl border p-6 shadow-2xs ${
             outcome
               ? outcome.passed
-                ? "border-emerald-300 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/30"
-                : "border-red-300 bg-red-50/70 dark:border-red-900/60 dark:bg-red-950/30"
-              : "border-sky-200 bg-sky-50/70 dark:border-sky-900/60 dark:bg-sky-950/30"
+                ? "border-[#c2c8a3] bg-[#d9ddc2]/50"
+                : "border-[#dfc0b2] bg-[#f6e4dc]"
+              : "border-[#ded3c2] bg-[#fbf8f2]"
           }`}
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               {outcome ? (
                 outcome.passed ? (
-                  <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-[#687343]" />
                 ) : (
-                  <XCircle className="mt-0.5 h-7 w-7 shrink-0 text-red-600 dark:text-red-400" />
+                  <XCircle className="mt-0.5 h-7 w-7 shrink-0 text-[#93401f]" />
                 )
               ) : (
-                <Sparkles className="mt-0.5 h-7 w-7 shrink-0 text-sky-600 dark:text-sky-400" />
+                <Sparkles className="mt-0.5 h-7 w-7 shrink-0 text-[#b9572d]" />
               )}
               <div>
-                <p className="text-[11px] font-semibold tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+                <p className="text-[11px] font-semibold tracking-wider text-[#756b60] uppercase">
                   {outcome
                     ? "Official AI Mock Interview Result"
                     : "Practice AI Mock Interview Evaluation"}
                 </p>
-                <h1 className="mt-0.5 text-xl font-bold text-zinc-900 dark:text-zinc-50">
+                <h1 className="mt-0.5 font-serif text-2xl font-medium text-[#2c241f]">
                   {outcome
                     ? outcome.passed
                       ? "Interview Cleared — Promoted to Recruiter Ready"
                       : "Mock Interview Cutoff Not Met"
                     : completedResult.targetRole}
                 </h1>
-                <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">
+                <p className="mt-1 text-xs text-[#756b60]">
                   Role:{" "}
-                  <span className="font-semibold">
+                  <span className="font-semibold text-[#2c241f]">
                     {completedResult.targetRole}
                   </span>{" "}
                   • Saved to{" "}
@@ -399,55 +396,54 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 bg-white px-4 py-3 text-right dark:border-zinc-800 dark:bg-zinc-950">
-              <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-4 py-3 text-right">
+              <p className="text-[11px] font-medium text-[#756b60]">
                 Overall Score
               </p>
-              <p className="font-mono text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+              <p className="font-mono text-2xl font-bold text-[#2c241f]">
                 {completedResult.evaluation.overall_score}/100
               </p>
               {outcome && (
-                <p className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                <p className="font-mono text-[11px] text-[#756b60]">
                   Cutoff {outcome.cutoffPct}%
                 </p>
               )}
             </div>
           </div>
 
-          {/* 3-Metric Scorecards */}
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-zinc-200/80 bg-white/90 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/70">
-              <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] p-3.5">
+              <p className="text-[11px] font-medium text-[#756b60]">
                 Technical Depth
               </p>
-              <p className="mt-1 font-mono text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              <p className="mt-1 font-mono text-xl font-bold text-[#2c241f]">
                 {completedResult.evaluation.technical_score}%
               </p>
             </div>
-            <div className="rounded-xl border border-zinc-200/80 bg-white/90 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/70">
-              <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] p-3.5">
+              <p className="text-[11px] font-medium text-[#756b60]">
                 Communication Clarity
               </p>
-              <p className="mt-1 font-mono text-xl font-bold text-zinc-900 dark:text-zinc-100">
+              <p className="mt-1 font-mono text-xl font-bold text-[#2c241f]">
                 {completedResult.evaluation.communication_score}%
               </p>
             </div>
-            <div className="rounded-xl border border-zinc-200/80 bg-white/90 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/70">
-              <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] p-3.5">
+              <p className="text-[11px] font-medium text-[#756b60]">
                 Overall Readiness
               </p>
-              <p className="mt-1 font-mono text-xl font-bold text-sky-700 dark:text-sky-300">
+              <p className="mt-1 font-mono text-xl font-bold text-[#b9572d]">
                 {completedResult.evaluation.overall_score}%
               </p>
             </div>
           </div>
 
           {outcome && statusBadge && (
-            <div className="mt-4 rounded-xl border border-zinc-200/80 bg-white/90 px-4 py-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/70">
+            <div className="mt-4 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-4 py-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-sky-600 dark:text-sky-400" />
-                  <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                  <ShieldCheck className="h-4 w-4 text-[#737843]" />
+                  <span className="font-medium text-[#2c241f]">
                     PostgreSQL Trigger Outcome (
                     <code className="font-mono text-[11px]">
                       trg_advance_assessment_pipeline
@@ -457,7 +453,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                 </div>
                 <StatusPill label={statusBadge.label} tone={statusBadge.tone} />
               </div>
-              <p className="mt-1.5 text-zinc-600 dark:text-zinc-400">
+              <p className="mt-1.5 text-[#756b60]">
                 {outcome.updatedStatus === "Recruiter_Ready"
                   ? "PostgreSQL trigger verified all assessments and promoted this application to Recruiter_Ready for final hiring review."
                   : outcome.rejectionReason ??
@@ -467,32 +463,31 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
           )}
         </section>
 
-        {/* Strengths, Gaps, Feedback */}
         <section className="grid gap-5 md:grid-cols-2">
-          <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
-            <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-300">
+          <div className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
+            <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#535931] uppercase">
               <Award className="h-4 w-4" />
               Demonstrated Strengths
             </h2>
-            <ul className="mt-3 space-y-2 text-xs text-zinc-700 dark:text-zinc-300">
+            <ul className="mt-3 space-y-2 text-xs text-[#2c241f]">
               {completedResult.evaluation.strengths.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#687343]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
-            <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-300">
+          <div className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
+            <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#b9572d] uppercase">
               <AlertTriangle className="h-4 w-4" />
-              Areas & Skill Gaps to Strengthen
+              Areas &amp; Skill Gaps to Strengthen
             </h2>
-            <ul className="mt-3 space-y-2 text-xs text-zinc-700 dark:text-zinc-300">
+            <ul className="mt-3 space-y-2 text-xs text-[#2c241f]">
               {completedResult.evaluation.gaps.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b9572d]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -500,19 +495,19 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
           </div>
         </section>
 
-        <section className="space-y-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
-          <h2 className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+        <section className="space-y-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
+          <h2 className="text-xs font-semibold tracking-wider text-[#756b60] uppercase">
             AI Interviewer Summary
           </h2>
-          <p className="text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
+          <p className="text-sm leading-relaxed text-[#2c241f]">
             {completedResult.evaluation.ai_feedback}
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ded3c2] pt-3">
             <button
               type="button"
               onClick={() => setShowTranscriptReview((v) => !v)}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-sky-700 hover:underline dark:text-sky-300"
+              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#b9572d] hover:underline"
             >
               <MessageSquare className="h-3.5 w-3.5" />
               {showTranscriptReview
@@ -525,7 +520,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                 <button
                   type="button"
                   onClick={resetPractice}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-sky-700"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#b9572d] px-3.5 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Start New Practice Session
@@ -533,7 +528,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
               )}
               <Link
                 href="/student"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-3.5 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/70 px-3.5 py-2 text-xs font-semibold text-[#2c241f] transition hover:bg-[#e9dcc8]"
               >
                 Return to My Applications
               </Link>
@@ -541,22 +536,22 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
           </div>
 
           {showTranscriptReview && completedResult.transcript.length > 0 && (
-            <div className="mt-3 space-y-2.5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+            <div className="mt-3 space-y-2.5 border-t border-[#ded3c2] pt-4">
               {completedResult.transcript.map((msg, idx) => (
                 <div
                   key={idx}
                   className={`rounded-xl border p-3 text-xs ${
                     msg.role === "interviewer"
-                      ? "border-sky-200 bg-sky-50/50 dark:border-sky-900/50 dark:bg-sky-950/20"
-                      : "border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950/50"
+                      ? "border-[#c1d0db] bg-[#dce5eb]/45"
+                      : "border-[#ded3c2] bg-[#f7f1e8]"
                   }`}
                 >
-                  <p className="font-mono text-[10px] font-semibold text-zinc-500 uppercase">
+                  <p className="font-mono text-[10px] font-semibold text-[#756b60] uppercase">
                     {msg.role === "interviewer"
                       ? `AI Interviewer${msg.questionNumber ? ` • Q${msg.questionNumber}` : ""}`
                       : `Candidate Answer${msg.questionNumber ? ` • Q${msg.questionNumber}` : ""}`}
                   </p>
-                  <p className="mt-1 whitespace-pre-wrap text-zinc-800 dark:text-zinc-200">
+                  <p className="mt-1 whitespace-pre-wrap text-[#2c241f]">
                     {msg.content}
                   </p>
                 </div>
@@ -568,34 +563,34 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
     );
   }
 
-  // Official ineligible gate
   if (isOfficial && application && !context.canStartInterview) {
     const statusBadge = getApplicationStatusBadge(application.status);
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-4 py-10 sm:px-6">
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-4 py-10 sm:px-8">
+        <div className="rounded-2xl border border-[#dfd0b3] bg-[#f3ead8] p-6 text-sm text-[#2c241f]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-base font-semibold">
+            <h1 className="font-serif text-xl font-medium">
               AI Interview Round Unavailable
             </h1>
             <StatusPill label={statusBadge.label} tone={statusBadge.tone} />
           </div>
-          <p className="mt-2 text-xs opacity-90">
+          <p className="mt-2 text-xs text-[#756b60]">
             This application ({application.internship_title}) is currently &apos;
             {application.status}&apos;. Complete earlier required rounds until
-            PostgreSQL advances your status to <code className="font-mono">Mock_Interview</code>.
+            PostgreSQL advances your status to{" "}
+            <code className="font-mono">Mock_Interview</code>.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               href="/student"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#b9572d] px-3.5 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Return to Student Portal
             </Link>
             <Link
               href="/student/practice"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400 bg-white px-3.5 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-800 dark:bg-zinc-900 dark:text-amber-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-3.5 py-2 text-xs font-semibold text-[#2c241f] transition hover:bg-[#eee6d7]"
             >
               Open Practice Mode Instead
             </Link>
@@ -606,28 +601,29 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-6">
-      {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70">
+    <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/student"
-              className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#756b60] transition hover:text-[#2c241f]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Student Portal
             </Link>
-            <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
-              {isOfficial ? "Official Assessment Round" : "Standalone Practice Mode"}
+            <span className="rounded-full bg-[#dce5eb] px-2.5 py-0.5 text-[11px] font-semibold text-[#455b6c]">
+              {isOfficial
+                ? "Official Assessment Round"
+                : "Standalone Practice Mode"}
             </span>
           </div>
-          <h1 className="mt-1.5 flex items-center gap-2 text-lg font-bold text-zinc-900 dark:text-zinc-50">
-            <Bot className="h-5 w-5 text-sky-600 dark:text-sky-400" />
+          <h1 className="mt-1.5 flex items-center gap-2 font-serif text-2xl font-medium text-[#2c241f]">
+            <Bot className="h-5 w-5 text-[#737843]" />
             <span>AI Mock Interview — Gemini 3.5 Flash Lite</span>
           </h1>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-            5 structured technical & behavioral questions grounded in your{" "}
+          <p className="mt-0.5 text-xs text-[#756b60]">
+            5 structured technical &amp; behavioral questions grounded in your{" "}
             <code className="font-mono">student_skills</code>
             {isOfficial && application
               ? ` • Passing threshold: ${application.min_mock_score}%`
@@ -636,11 +632,11 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
         </div>
 
         {hasStarted && (
-          <div className="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2 text-right dark:border-sky-800 dark:bg-sky-950/50">
-            <p className="text-[10px] font-semibold tracking-wider text-sky-700 uppercase dark:text-sky-300">
+          <div className="rounded-xl border border-[#c1d0db] bg-[#dce5eb] px-4 py-2 text-right">
+            <p className="text-[10px] font-semibold tracking-wider text-[#455b6c] uppercase">
               Progress
             </p>
-            <p className="font-mono text-sm font-bold text-sky-950 dark:text-sky-100">
+            <p className="font-mono text-sm font-bold text-[#2c241f]">
               Question {questionNumber} / {INTERVIEW_TOTAL_QUESTIONS}
             </p>
           </div>
@@ -648,26 +644,25 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
       </header>
 
       {errorMessage && (
-        <div className="flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+        <div className="flex items-center gap-2 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-4 py-3 text-xs font-medium text-[#93401f]">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
-      {/* Pre-Start Setup Card */}
       {!hasStarted ? (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <section className="space-y-5 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
             {!isOfficial ? (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="block text-xs font-semibold text-[#756b60]">
                     Choose Target Role (Live Internships or Custom Role)
                   </label>
                   <select
                     value={selectedInternshipId}
                     onChange={(e) => setSelectedInternshipId(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-sky-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    className="mt-1.5 w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3.5 py-2.5 text-sm text-[#2c241f] focus:border-[#b9572d] focus:outline-none"
                   >
                     {practiceOptions.map((opt) => (
                       <option
@@ -683,7 +678,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
 
                 {selectedInternshipId === "custom" && (
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    <label className="block text-xs font-semibold text-[#756b60]">
                       Custom Role Title
                     </label>
                     <input
@@ -691,7 +686,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                       value={customRoleTitle}
                       onChange={(e) => setCustomRoleTitle(e.target.value)}
                       placeholder="e.g., Backend & Database Intern"
-                      className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 focus:border-sky-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3.5 py-2 text-sm text-[#2c241f] focus:border-[#b9572d] focus:outline-none"
                     />
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {PRACTICE_CUSTOM_ROLES.map((preset) => (
@@ -699,7 +694,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                           key={preset.title}
                           type="button"
                           onClick={() => setCustomRoleTitle(preset.title)}
-                          className="cursor-pointer rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                          className="cursor-pointer rounded-lg border border-[#ded3c2] bg-[#eee6d7]/70 px-2.5 py-1 text-[11px] font-medium text-[#2c241f] transition hover:bg-[#e9dcc8]"
                         >
                           {preset.title}
                         </button>
@@ -710,29 +705,33 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
               </div>
             ) : (
               <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-300">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#737843]">
                   <Briefcase className="h-4 w-4" />
                   Official Interview Target
                 </span>
-                <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                <h2 className="font-serif text-xl font-medium text-[#2c241f]">
                   {activeTargetRole}
                 </h2>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                <p className="text-xs text-[#756b60]">
                   Passing score ({application?.min_mock_score}%+) automatically
-                  promotes this application to <code className="font-mono">Recruiter_Ready</code> via{" "}
-                  <code className="font-mono">trg_advance_assessment_pipeline</code>.
+                  promotes this application to{" "}
+                  <code className="font-mono">Recruiter_Ready</code> via{" "}
+                  <code className="font-mono">
+                    trg_advance_assessment_pipeline
+                  </code>
+                  .
                 </p>
               </div>
             )}
 
-            <div className="space-y-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+            <div className="space-y-3 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/55 p-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-                  Your Verified & Profile Skills (Prompt Seeded)
+                <p className="text-[11px] font-semibold tracking-wider text-[#756b60] uppercase">
+                  Your Verified &amp; Profile Skills (Prompt Seeded)
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {context.studentSkills.length === 0 ? (
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs text-[#756b60]">
                       No skills added yet on /student.
                     </span>
                   ) : (
@@ -741,8 +740,8 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                         key={sk.skill_id}
                         className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium ${
                           sk.is_verified
-                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                            : "border-zinc-300 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                            ? "border-[#c2c8a3] bg-[#d9ddc2]/70 text-[#535931]"
+                            : "border-[#ded3c2] bg-[#fbf8f2] text-[#2c241f]"
                         }`}
                       >
                         {sk.skill_name} (L{sk.proficiency})
@@ -754,8 +753,8 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
               </div>
 
               {activeRoleSkills.length > 0 && (
-                <div className="border-t border-zinc-200 pt-3 dark:border-zinc-800">
-                  <p className="text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                <div className="border-t border-[#ded3c2] pt-3">
+                  <p className="text-[11px] font-semibold tracking-wider text-[#756b60] uppercase">
                     Target Role Required Skills
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -764,8 +763,8 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                         key={rs.skill_name}
                         className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${
                           rs.is_mandatory
-                            ? "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300"
-                            : "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400"
+                            ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+                            : "border-[#ded3c2] bg-[#fbf8f2] text-[#756b60]"
                         }`}
                       >
                         {rs.skill_name} (w:{rs.weight}
@@ -781,7 +780,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
               type="button"
               disabled={isLoadingTurn}
               onClick={() => void handleStartInterview()}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:opacity-50"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#b9572d] px-5 py-3 text-sm font-semibold text-[#fbf8f2] transition hover:bg-[#93401f] disabled:opacity-50"
             >
               {isLoadingTurn ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -792,14 +791,13 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
             </button>
           </section>
 
-          {/* Right Info / Practice History */}
-          <aside className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <h2 className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+          <aside className="space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-5">
+            <h2 className="text-xs font-semibold tracking-wider text-[#756b60] uppercase">
               How It Works
             </h2>
-            <ol className="list-decimal space-y-2 pl-4 text-xs text-zinc-600 dark:text-zinc-400">
+            <ol className="list-decimal space-y-2 pl-4 text-xs text-[#756b60]">
               <li>
-                Gemini receives your verified & self-reported skills plus the
+                Gemini receives your verified &amp; self-reported skills plus the
                 target role requirements.
               </li>
               <li>
@@ -811,7 +809,8 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                 technical depth, communication, strengths, and gaps.
               </li>
               <li>
-                Saved to <code className="font-mono">mock_interview_sessions</code>
+                Saved to{" "}
+                <code className="font-mono">mock_interview_sessions</code>
                 {isOfficial
                   ? " and graded into assessment_attempts."
                   : " for practice review."}
@@ -819,27 +818,27 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
             </ol>
 
             {!isOfficial && context.recentSessions.length > 0 && (
-              <div className="space-y-2.5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                <h3 className="flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                  <History className="h-3.5 w-3.5 text-sky-600" />
+              <div className="space-y-2.5 border-t border-[#ded3c2] pt-4">
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#2c241f]">
+                  <History className="h-3.5 w-3.5 text-[#737843]" />
                   Recent Practice Sessions
                 </h3>
                 <div className="space-y-2">
                   {context.recentSessions.map((item) => (
                     <div
                       key={item.session_id}
-                      className="rounded-xl border border-zinc-200 p-3 text-xs dark:border-zinc-800"
+                      className="rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 p-3 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        <span className="font-semibold text-[#2c241f]">
                           {item.target_role}
                         </span>
-                        <span className="rounded-md bg-sky-500/15 px-2 py-0.5 font-mono font-semibold text-sky-700 dark:text-sky-300">
+                        <span className="rounded-md bg-[#d9ddc2] px-2 py-0.5 font-mono font-semibold text-[#535931]">
                           {item.overall_score ?? 0}%
                         </span>
                       </div>
                       {item.ai_feedback && (
-                        <p className="mt-1 line-clamp-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-1 line-clamp-2 text-[11px] text-[#756b60]">
                           {item.ai_feedback}
                         </p>
                       )}
@@ -851,19 +850,17 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
           </aside>
         </div>
       ) : (
-        /* Active 5-Question Interview Interface */
-        <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
-          {/* Progress Bar */}
-          <div className="border-b border-zinc-200 bg-zinc-50 px-5 py-3 dark:border-zinc-800 dark:bg-zinc-950/60">
-            <div className="flex items-center justify-between text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <section className="overflow-hidden rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] shadow-2xs">
+          <div className="border-b border-[#ded3c2] bg-[#eee6d7]/65 px-5 py-3">
+            <div className="flex items-center justify-between text-xs font-medium text-[#756b60]">
               <span>Role: {activeTargetRole}</span>
-              <span className="font-mono">
+              <span className="font-mono text-[#2c241f]">
                 {questionNumber} / {INTERVIEW_TOTAL_QUESTIONS}
               </span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#e9dcc8]">
               <div
-                className="h-full rounded-full bg-sky-600 transition-all duration-300"
+                className="h-full rounded-full bg-[#b9572d] transition-all duration-300"
                 style={{
                   width: `${(questionNumber / INTERVIEW_TOTAL_QUESTIONS) * 100}%`,
                 }}
@@ -871,7 +868,6 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
             </div>
           </div>
 
-          {/* Chat Transcript */}
           <div className="max-h-[440px] space-y-4 overflow-y-auto p-5">
             {transcript.map((msg, idx) => {
               const isBot = msg.role === "interviewer";
@@ -881,20 +877,20 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                   className={`flex gap-3 ${isBot ? "justify-start" : "justify-end"}`}
                 >
                   {isBot && (
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#737843] text-[#fbf8f2]">
                       <Bot className="h-4 w-4" />
                     </div>
                   )}
                   <div
                     className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       isBot
-                        ? "border border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
-                        : "bg-sky-600 text-white"
+                        ? "border border-[#ded3c2] bg-[#f7f1e8] text-[#2c241f]"
+                        : "bg-[#b9572d] text-[#fbf8f2]"
                     }`}
                   >
                     <p
                       className={`mb-1 font-mono text-[10px] font-semibold uppercase ${
-                        isBot ? "text-sky-700 dark:text-sky-400" : "text-sky-100"
+                        isBot ? "text-[#737843]" : "text-[#f4dfd5]"
                       }`}
                     >
                       {isBot
@@ -904,7 +900,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                     <p className="whitespace-pre-wrap">{msg.content}</p>
                   </div>
                   {!isBot && (
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e9dcc8] text-[#2c241f]">
                       <User className="h-4 w-4" />
                     </div>
                   )}
@@ -914,11 +910,11 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
 
             {isLoadingTurn && (
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#737843] text-[#fbf8f2]">
                   <Bot className="h-4 w-4" />
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-600" />
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-[#ded3c2] bg-[#f7f1e8] px-4 py-2.5 text-xs text-[#756b60]">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#b9572d]" />
                   <span>
                     {questionNumber >= INTERVIEW_TOTAL_QUESTIONS
                       ? "Generating Gemini structured evaluation rubric & saving session..."
@@ -931,8 +927,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
             <div ref={chatEndRef} />
           </div>
 
-          {/* Answer Composer */}
-          <div className="border-t border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+          <div className="border-t border-[#ded3c2] bg-[#eee6d7]/55 p-4">
             <textarea
               rows={3}
               disabled={isLoadingTurn}
@@ -949,7 +944,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                   ? "Listening via Web Speech API... speak clearly or edit text here."
                   : "Type your answer here (Cmd/Ctrl + Enter to submit)..."
               }
-              className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-sky-500 focus:outline-none disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-3.5 py-2.5 text-sm text-[#2c241f] placeholder:text-[#756b60] focus:border-[#b9572d] focus:outline-none disabled:opacity-50"
             />
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -959,10 +954,10 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                     type="button"
                     disabled={isLoadingTurn}
                     onClick={toggleVoiceInput}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                       isListening
-                        ? "border-red-400 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
-                        : "border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                        ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+                        : "border-[#ded3c2] bg-[#fbf8f2] text-[#2c241f] hover:bg-[#e9dcc8]"
                     }`}
                   >
                     {isListening ? (
@@ -972,13 +967,13 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                       </>
                     ) : (
                       <>
-                        <Mic className="h-3.5 w-3.5 text-sky-600" />
+                        <Mic className="h-3.5 w-3.5 text-[#737843]" />
                         <span>Voice Input</span>
                       </>
                     )}
                   </button>
                 ) : (
-                  <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <span className="text-[11px] text-[#756b60]">
                     Typed response mode (Web Speech API unavailable in this browser)
                   </span>
                 )}
@@ -988,7 +983,7 @@ export function MockInterviewClient({ context }: InterviewClientProps) {
                 type="button"
                 disabled={isLoadingTurn || draftAnswer.trim().length === 0}
                 onClick={() => void handleSubmitAnswer()}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#737843] px-4 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#5e6335] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isLoadingTurn ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

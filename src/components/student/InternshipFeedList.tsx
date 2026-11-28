@@ -78,24 +78,24 @@ export function InternshipFeedList({
       {verdictBanner && (
         <div
           role="status"
-          className={`rounded-2xl border p-4 shadow-sm ${
+          className={`rounded-2xl border p-4 shadow-2xs ${
             verdictBanner.application.status === "Auto_Rejected" ||
             verdictBanner.application.status === "Rejected"
-              ? "border-red-300 bg-red-50 dark:border-red-900/60 dark:bg-red-950/40"
+              ? "border-[#dfc0b2] bg-[#f6e4dc]"
               : verdictBanner.application.status === "Waitlisted"
-                ? "border-amber-300 bg-amber-50 dark:border-amber-900/60 dark:bg-amber-950/40"
-                : "border-emerald-300 bg-emerald-50 dark:border-emerald-900/60 dark:bg-emerald-950/40"
+                ? "border-[#dfd0b3] bg-[#f3ead8]"
+                : "border-[#c2c8a3] bg-[#d9ddc2]/50"
           }`}
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-zinc-900 dark:text-zinc-100" />
-                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <CheckCircle2 className="h-4 w-4 text-[#2c241f]" />
+                <p className="text-sm font-semibold text-[#2c241f]">
                   PostgreSQL Trigger Verdict — {verdictBanner.internshipTitle}
                 </p>
               </div>
-              <p className="text-xs text-zinc-700 dark:text-zinc-300">
+              <p className="text-xs text-[#2c241f]/90">
                 Inserted <code className="font-mono">(student_id, internship_id)</code>{" "}
                 only. Trigger computed:{" "}
                 <span className="font-mono font-semibold">
@@ -112,7 +112,7 @@ export function InternshipFeedList({
                 .
               </p>
               {verdictBanner.application.rejection_reason && (
-                <p className="text-xs font-medium text-red-700 dark:text-red-300">
+                <p className="text-xs font-medium text-[#93401f]">
                   Trigger Reason: {verdictBanner.application.rejection_reason}
                 </p>
               )}
@@ -125,7 +125,7 @@ export function InternshipFeedList({
               <button
                 type="button"
                 onClick={() => setVerdictBanner(null)}
-                className="cursor-pointer text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+                className="cursor-pointer text-xs font-medium text-[#756b60] hover:text-[#2c241f]"
               >
                 Dismiss
               </button>
@@ -135,14 +135,14 @@ export function InternshipFeedList({
       )}
 
       {applyError && (
-        <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+        <div className="rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-4 py-3 text-xs text-[#93401f]">
           {applyError}
         </div>
       )}
 
       {feed.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center dark:border-zinc-800 dark:bg-zinc-900/40">
-          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <div className="rounded-2xl border border-dashed border-[#ded3c2] bg-[#fbf8f2] p-10 text-center">
+          <p className="text-sm font-medium text-[#2c241f]">
             No internships returned from{" "}
             <code className="font-mono">v_student_internship_feed</code>.
           </p>
@@ -164,12 +164,12 @@ export function InternshipFeedList({
             return (
               <article
                 key={row.internship_id ?? row.title}
-                className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700"
+                className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs transition hover:border-[#b9572d]/45"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                      <h3 className="font-serif text-lg font-medium text-[#2c241f]">
                         {row.title}
                       </h3>
                       <StatusPill
@@ -178,16 +178,16 @@ export function InternshipFeedList({
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
-                      <span className="inline-flex items-center gap-1 font-medium text-zinc-800 dark:text-zinc-200">
-                        <Building2 className="h-3.5 w-3.5" />
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[#756b60]">
+                      <span className="inline-flex items-center gap-1 font-medium text-[#2c241f]">
+                        <Building2 className="h-3.5 w-3.5 text-[#756b60]" />
                         {row.company_name}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5" />
                         {row.location} • {row.mode}
                       </span>
-                      <span className="font-mono font-medium text-zinc-800 dark:text-zinc-200">
+                      <span className="font-mono font-medium text-[#2c241f]">
                         ₹{Number(row.stipend ?? 0).toLocaleString()}/mo
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -197,12 +197,12 @@ export function InternshipFeedList({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+                  <div className="flex items-center gap-2 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/75 px-3.5 py-2">
                     <div className="text-right">
-                      <p className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      <p className="text-[10px] font-medium tracking-wider text-[#756b60] uppercase">
                         DB Match
                       </p>
-                      <p className="font-mono text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                      <p className="font-mono text-lg font-bold text-[#2c241f]">
                         {Number(row.match_score ?? 0)}%
                       </p>
                     </div>
@@ -210,40 +210,40 @@ export function InternshipFeedList({
                 </div>
 
                 {row.description && (
-                  <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                  <p className="mt-3 text-sm leading-6 text-[#756b60]">
                     {row.description}
                   </p>
                 )}
 
                 {row.hard_cutoff_failure && (
-                  <div className="mt-3 flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+                  <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-3.5 py-2.5 text-xs font-medium text-[#93401f]">
                     <AlertOctagon className="h-4 w-4 shrink-0" />
                     <span>Broken Rule: {row.hard_cutoff_failure}</span>
                   </div>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-zinc-600 dark:text-zinc-400">
-                  <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 dark:border-zinc-800 dark:bg-zinc-950">
+                <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-[#756b60]">
+                  <span className="rounded-md border border-[#ded3c2] bg-[#eee6d7]/70 px-2 py-1">
                     Min CGPA: {row.min_cgpa}
                   </span>
-                  <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 dark:border-zinc-800 dark:bg-zinc-950">
+                  <span className="rounded-md border border-[#ded3c2] bg-[#eee6d7]/70 px-2 py-1">
                     Max Backlogs: {row.max_backlogs}
                   </span>
-                  <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 dark:border-zinc-800 dark:bg-zinc-950">
+                  <span className="rounded-md border border-[#ded3c2] bg-[#eee6d7]/70 px-2 py-1">
                     Depts: {(row.allowed_departments ?? []).join(", ")}
                   </span>
                   {row.require_quant && (
-                    <span className="rounded-md border border-sky-500/20 bg-sky-500/10 px-2 py-1 text-sky-700 dark:text-sky-300">
+                    <span className="rounded-md border border-[#c1d0db] bg-[#dce5eb] px-2 py-1 text-[#455b6c]">
                       Quant
                     </span>
                   )}
                   {row.require_coding && (
-                    <span className="rounded-md border border-sky-500/20 bg-sky-500/10 px-2 py-1 text-sky-700 dark:text-sky-300">
+                    <span className="rounded-md border border-[#c1d0db] bg-[#dce5eb] px-2 py-1 text-[#455b6c]">
                       Coding
                     </span>
                   )}
                   {row.require_mock && (
-                    <span className="rounded-md border border-sky-500/20 bg-sky-500/10 px-2 py-1 text-sky-700 dark:text-sky-300">
+                    <span className="rounded-md border border-[#c1d0db] bg-[#dce5eb] px-2 py-1 text-[#455b6c]">
                       AI Interview
                     </span>
                   )}
@@ -251,7 +251,7 @@ export function InternshipFeedList({
 
                 {missingSkills.length > 0 && (
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                    <span className="text-[11px] font-medium text-[#756b60]">
                       Missing skills:
                     </span>
                     {missingSkills.map((ms) => (
@@ -259,8 +259,8 @@ export function InternshipFeedList({
                         key={ms.skill_id}
                         className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${
                           ms.is_mandatory
-                            ? "border-red-300 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
-                            : "border-zinc-200 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                            ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+                            : "border-[#ded3c2] bg-[#eee6d7] text-[#756b60]"
                         }`}
                       >
                         {ms.skill_name}
@@ -270,21 +270,19 @@ export function InternshipFeedList({
                   </div>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#ded3c2] pt-4">
                   <button
                     type="button"
                     onClick={() => setSimulatingItem(row)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/70 px-3 py-2 text-xs font-semibold text-[#2c241f] transition hover:bg-[#e9dcc8]"
                   >
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#737843]" />
                     <span>What-If Skill Simulator</span>
                   </button>
 
                   {row.application_id && appStatusBadge ? (
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                        Applied:
-                      </span>
+                      <span className="text-xs text-[#756b60]">Applied:</span>
                       <StatusPill
                         label={appStatusBadge.label}
                         tone={appStatusBadge.tone}
@@ -295,7 +293,7 @@ export function InternshipFeedList({
                       type="button"
                       disabled={isApplying || !row.internship_id}
                       onClick={() => handleApply(row)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#b9572d] px-4 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f] disabled:opacity-50"
                     >
                       {isRowApplying ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />

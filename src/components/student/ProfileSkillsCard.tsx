@@ -168,17 +168,17 @@ export function ProfileSkillsCard({
 
   return (
     <section className="space-y-6">
-      <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dce5eb] text-[#455b6c]">
               <User className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              <h2 className="font-serif text-lg font-medium text-[#2c241f]">
                 {student.full_name}
               </h2>
-              <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="font-mono text-xs text-[#756b60]">
                 {student.enrollment_no}
               </p>
             </div>
@@ -186,20 +186,18 @@ export function ProfileSkillsCard({
 
           <div className="flex flex-col items-end gap-1">
             {student.is_placed ? (
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#c2c8a3] bg-[#d9ddc2]/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#535931]">
                 <BadgeCheck className="h-3 w-3" />
                 Placed
               </span>
             ) : (
-              <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="inline-flex items-center rounded-full border border-[#ded3c2] bg-[#eee6d7] px-2.5 py-0.5 text-[11px] font-medium text-[#756b60]">
                 Open to Offers
               </span>
             )}
             <span
               className={`inline-flex items-center gap-1 text-[11px] font-medium ${
-                student.is_cgpa_verified
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-amber-600 dark:text-amber-400"
+                student.is_cgpa_verified ? "text-[#687343]" : "text-[#b9572d]"
               }`}
             >
               {student.is_cgpa_verified ? (
@@ -222,7 +220,7 @@ export function ProfileSkillsCard({
             <div>
               <label
                 htmlFor="student-cgpa"
-                className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1 block text-xs font-medium text-[#756b60]"
               >
                 CGPA (0–10)
               </label>
@@ -235,14 +233,14 @@ export function ProfileSkillsCard({
                 required
                 value={cgpa}
                 onChange={(e) => setCgpa(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+                className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="student-department"
-                className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1 block text-xs font-medium text-[#756b60]"
               >
                 Department
               </label>
@@ -250,7 +248,7 @@ export function ProfileSkillsCard({
                 id="student-department"
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+                className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
               >
                 {DEPARTMENTS.map((dept) => (
                   <option key={dept} value={dept}>
@@ -263,7 +261,7 @@ export function ProfileSkillsCard({
             <div>
               <label
                 htmlFor="student-semester"
-                className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1 block text-xs font-medium text-[#756b60]"
               >
                 Semester
               </label>
@@ -275,14 +273,14 @@ export function ProfileSkillsCard({
                 required
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+                className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="student-backlogs"
-                className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                className="mb-1 block text-xs font-medium text-[#756b60]"
               >
                 Active Backlogs
               </label>
@@ -294,17 +292,17 @@ export function ProfileSkillsCard({
                 required
                 value={activeBacklogs}
                 onChange={(e) => setActiveBacklogs(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+                className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
               />
             </div>
           </div>
 
           {profileMsg && (
             <p
-              className={`rounded-lg border px-3 py-2 text-xs ${
+              className={`rounded-xl border px-3 py-2 text-xs ${
                 profileMsg.type === "err"
-                  ? "border-red-300 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
-                  : "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                  ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+                  : "border-[#c2c8a3] bg-[#d9ddc2]/60 text-[#535931]"
               }`}
             >
               {profileMsg.text}
@@ -314,7 +312,7 @@ export function ProfileSkillsCard({
           <button
             type="submit"
             disabled={isSavingProfile}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#b9572d] px-4 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f] disabled:opacity-50"
           >
             {isSavingProfile ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -326,30 +324,30 @@ export function ProfileSkillsCard({
         </form>
       </div>
 
-      <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h3 className="font-serif text-base font-medium text-[#2c241f]">
               Skills &amp; Proficiency
             </h3>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-[#756b60]">
               Admin-verified skills earn a +10% match boost in PostgreSQL.
             </p>
           </div>
-          <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+          <span className="rounded-full border border-[#ded3c2] bg-[#eee6d7] px-2.5 py-0.5 font-mono text-[11px] text-[#756b60]">
             {studentSkills.length} skills
           </span>
         </div>
 
         {skillError && (
-          <p className="mt-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
+          <p className="mt-3 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-3 py-2 text-xs text-[#93401f]">
             {skillError}
           </p>
         )}
 
         <div className="mt-4 space-y-2.5">
           {studentSkills.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-zinc-300 px-3 py-5 text-center text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+            <p className="rounded-xl border border-dashed border-[#ded3c2] px-3 py-5 text-center text-xs text-[#756b60]">
               No skills added yet. Select a skill below to get matched.
             </p>
           ) : (
@@ -362,18 +360,18 @@ export function ProfileSkillsCard({
               return (
                 <div
                   key={skill.skill_id}
-                  className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60"
+                  className="rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/75 p-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                      <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                      <span className="text-xs font-semibold text-[#2c241f]">
                         {skill.skill_name}
                       </span>
-                      <span className="rounded bg-zinc-200/70 px-1.5 py-0.5 text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                      <span className="rounded bg-[#eee6d7] px-1.5 py-0.5 text-[10px] text-[#756b60]">
                         {skill.category}
                       </span>
                       {skill.is_verified && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#c2c8a3] bg-[#d9ddc2]/70 px-2 py-0.5 text-[10px] font-semibold text-[#535931]">
                           <BadgeCheck className="h-3 w-3" />
                           Verified
                         </span>
@@ -385,7 +383,7 @@ export function ProfileSkillsCard({
                       disabled={isMutatingSkill}
                       onClick={() => handleRemoveSkill(skill.skill_id)}
                       aria-label={`Remove ${skill.skill_name}`}
-                      className="cursor-pointer rounded-md p-1 text-zinc-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                      className="cursor-pointer rounded-md p-1 text-[#756b60] transition hover:bg-[#f6e4dc] hover:text-[#93401f] disabled:opacity-50"
                     >
                       {isRowBusy ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -426,9 +424,9 @@ export function ProfileSkillsCard({
                           handleUpdateSkillProficiency(skill.skill_id, sliderVal);
                         }
                       }}
-                      className="h-1.5 flex-1 cursor-pointer accent-zinc-900 dark:accent-zinc-100"
+                      className="h-1.5 flex-1 cursor-pointer accent-[#737843]"
                     />
-                    <span className="w-9 text-right font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    <span className="w-9 text-right font-mono text-xs font-semibold text-[#2c241f]">
                       {sliderVal}/5
                     </span>
                     {sliderVal !== skill.proficiency && (
@@ -438,7 +436,7 @@ export function ProfileSkillsCard({
                         onClick={() =>
                           handleUpdateSkillProficiency(skill.skill_id, sliderVal)
                         }
-                        className="cursor-pointer rounded bg-zinc-900 px-2 py-0.5 text-[10px] font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
+                        className="cursor-pointer rounded bg-[#b9572d] px-2 py-0.5 text-[10px] font-medium text-[#fbf8f2]"
                       >
                         Save
                       </button>
@@ -450,12 +448,12 @@ export function ProfileSkillsCard({
           )}
         </div>
 
-        <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-          <p className="mb-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+        <div className="mt-4 border-t border-[#ded3c2] pt-4">
+          <p className="mb-2 text-xs font-semibold text-[#2c241f]">
             Add Skill from Master Catalog
           </p>
           {availableSkills.length === 0 ? (
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-[#756b60]">
               All {masterSkills.length} master skills are already in your profile.
             </p>
           ) : (
@@ -468,7 +466,7 @@ export function ProfileSkillsCard({
                   id="add-skill-select"
                   value={effectiveSelectedSkillId}
                   onChange={(e) => setSelectedSkillId(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+                  className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-xs text-[#2c241f] outline-none focus:border-[#b9572d]"
                 >
                   {availableSkills.map((skill) => (
                     <option key={skill.skill_id} value={skill.skill_id}>
@@ -481,7 +479,7 @@ export function ProfileSkillsCard({
               <div className="flex items-center gap-3">
                 <label
                   htmlFor="add-skill-proficiency"
-                  className="text-xs text-zinc-600 dark:text-zinc-400"
+                  className="text-xs text-[#756b60]"
                 >
                   Proficiency
                 </label>
@@ -493,9 +491,9 @@ export function ProfileSkillsCard({
                   step={1}
                   value={newProficiency}
                   onChange={(e) => setNewProficiency(Number(e.target.value))}
-                  className="h-1.5 flex-1 cursor-pointer accent-zinc-900 dark:accent-zinc-100"
+                  className="h-1.5 flex-1 cursor-pointer accent-[#737843]"
                 />
-                <span className="w-9 text-right font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+                <span className="w-9 text-right font-mono text-xs font-semibold text-[#2c241f]">
                   {newProficiency}/5
                 </span>
               </div>
@@ -504,7 +502,7 @@ export function ProfileSkillsCard({
                 type="button"
                 disabled={isMutatingSkill || !effectiveSelectedSkillId}
                 onClick={handleAddSkill}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-semibold text-zinc-900 transition hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#ded3c2] bg-[#eee6d7] px-3 py-2 text-xs font-semibold text-[#2c241f] transition hover:bg-[#e9dcc8] disabled:opacity-50"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Skill</span>

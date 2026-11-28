@@ -50,17 +50,17 @@ export function EmailLoginForm() {
   };
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+    <section className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs">
       <div className="mb-4">
-        <span className="inline-flex items-center rounded-full border border-zinc-300 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+        <span className="inline-flex items-center rounded-full border border-[#ded3c2] bg-[#eee6d7] px-2.5 py-0.5 text-xs font-medium text-[#756b60]">
           Standard Email Login
         </span>
-        <h2 className="mt-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+        <h2 className="mt-2 font-serif text-xl font-medium text-[#2c241f]">
           Sign in with Email
         </h2>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-[#756b60]">
           Supports Supabase Auth accounts and seeded{" "}
-          <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs dark:bg-zinc-800">
+          <code className="rounded bg-[#eee6d7] px-1.5 py-0.5 font-mono text-xs text-[#2c241f]">
             public.users
           </code>{" "}
           credentials.
@@ -71,12 +71,12 @@ export function EmailLoginForm() {
         <div>
           <label
             htmlFor="skillgate-email"
-            className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1.5 block text-xs font-medium text-[#756b60]"
           >
             Email address
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
+            <Mail className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#756b60]" />
             <input
               id="skillgate-email"
               type="email"
@@ -84,7 +84,7 @@ export function EmailLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="aarav.patel@vgec.edu"
-              className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+              className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/60 py-2 pr-3 pl-9 text-sm text-[#2c241f] outline-none transition focus:border-[#b9572d]"
             />
           </div>
         </div>
@@ -92,12 +92,12 @@ export function EmailLoginForm() {
         <div>
           <label
             htmlFor="skillgate-password"
-            className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1.5 block text-xs font-medium text-[#756b60]"
           >
             Password
           </label>
           <div className="relative">
-            <KeyRound className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-zinc-400" />
+            <KeyRound className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#756b60]" />
             <input
               id="skillgate-password"
               type="password"
@@ -105,17 +105,17 @@ export function EmailLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
-              className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
+              className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/60 py-2 pr-3 pl-9 text-sm text-[#2c241f] outline-none transition focus:border-[#b9572d]"
             />
           </div>
         </div>
 
         {statusMessage && (
           <p
-            className={`rounded-lg border px-3 py-2 text-xs ${
+            className={`rounded-xl border px-3 py-2 text-xs ${
               statusMessage.type === "error"
-                ? "border-red-300 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
-                : "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+                ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+                : "border-[#c2c8a3] bg-[#d9ddc2]/70 text-[#535931]"
             }`}
           >
             {statusMessage.text}
@@ -125,15 +125,15 @@ export function EmailLoginForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#b9572d] px-4 py-2.5 text-sm font-medium text-[#fbf8f2] transition hover:bg-[#93401f] disabled:opacity-50"
         >
           {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
           <span>Sign In</span>
         </button>
       </form>
 
-      <div className="mt-4 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-        <p className="mb-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+      <div className="mt-4 border-t border-[#ded3c2] pt-3">
+        <p className="mb-2 text-[11px] font-medium text-[#756b60]">
           Quick-fill seeded credentials:
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -142,7 +142,7 @@ export function EmailLoginForm() {
               key={role}
               type="button"
               onClick={() => fillSeededAccount(role)}
-              className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium capitalize text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="cursor-pointer rounded-lg border border-[#ded3c2] bg-[#eee6d7]/70 px-2.5 py-1 text-[11px] font-medium capitalize text-[#2c241f] transition hover:bg-[#e9dcc8]"
             >
               {role}
             </button>

@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f1e8;
+  --foreground: #2c241f;
+  --surface: #fbf8f2;
+  --surface-muted: #eee6d7;
+  --text-primary: #2c241f;
+  --text-secondary: #756b60;
+  --border: #ded3c2;
+  --terracotta: #b9572d;
+  --terracotta-dark: #93401f;
+  --olive: #737843;
+  --olive-light: #d9ddc2;
+  --dusty-blue: #8298aa;
+  --dusty-blue-light: #dce5eb;
+  --sand: #e9dcc8;
+  --success: #687343;
+  --warning: #b9572d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans-ui), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-serif-display), "Newsreader", Georgia, Cambria, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--sand);
+  color: var(--text-primary);
 }

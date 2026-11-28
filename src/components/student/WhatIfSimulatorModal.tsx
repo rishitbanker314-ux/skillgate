@@ -135,22 +135,22 @@ export function WhatIfSimulatorModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="simulator-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2c241f]/40 p-4 backdrop-blur-xs"
     >
-      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c1d0db] bg-[#dce5eb] px-2.5 py-0.5 text-[11px] font-semibold text-[#455b6c]">
               <SlidersHorizontal className="h-3 w-3" />
               What-If Skill Simulator (Preview)
             </span>
             <h2
               id="simulator-modal-title"
-              className="mt-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100"
+              className="mt-2 font-serif text-xl font-medium text-[#2c241f]"
             >
               {internship.title}
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-[#756b60]">
               {internship.company_name} • Total Skill Weight: {totalWeight}
             </p>
           </div>
@@ -159,58 +159,56 @@ export function WhatIfSimulatorModal({
             type="button"
             onClick={onClose}
             aria-label="Close simulator modal"
-            className="cursor-pointer rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="cursor-pointer rounded-lg p-1.5 text-[#756b60] transition hover:bg-[#eee6d7] hover:text-[#2c241f]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/65 p-4">
           <div>
-            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] font-medium text-[#756b60]">
               Current DB Score
             </p>
-            <p className="mt-1 font-mono text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+            <p className="mt-1 font-mono text-2xl font-bold text-[#2c241f]">
               {currentScore}%
             </p>
           </div>
           <div>
-            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] font-medium text-[#756b60]">
               Projected Score
             </p>
             <div className="mt-1 flex items-baseline gap-2">
-              <p className="font-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+              <p className="font-mono text-2xl font-bold text-[#687343]">
                 {projectedScore}%
               </p>
               {scoreDelta > 0 && (
-                <span className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono text-xs font-semibold text-[#687343]">
                   +{scoreDelta}%
                 </span>
               )}
             </div>
           </div>
-          <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-            <span className="text-xs text-zinc-600 dark:text-zinc-400">
-              Projected Verdict:
-            </span>
+          <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ded3c2] pt-3">
+            <span className="text-xs text-[#756b60]">Projected Verdict:</span>
             <StatusPill label={projectedTier.label} tone={projectedTier.tone} />
           </div>
         </div>
 
         {projectedCutoffFailure && (
-          <div className="mt-3 flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+          <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-3 py-2 text-xs text-[#93401f]">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>Active blocker: {projectedCutoffFailure}</span>
           </div>
         )}
 
         <div className="mt-5">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          <h3 className="text-xs font-semibold tracking-wider text-[#756b60] uppercase">
             Toggle Missing Skills ({missingSkills.length})
           </h3>
 
           {missingSkills.length === 0 ? (
-            <p className="mt-3 rounded-xl border border-dashed border-zinc-300 p-4 text-center text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+            <p className="mt-3 rounded-xl border border-dashed border-[#ded3c2] p-4 text-center text-xs text-[#756b60]">
               You already possess every required skill for this internship.
               Increase proficiency or verify skills to boost your score further.
             </p>
@@ -227,8 +225,8 @@ export function WhatIfSimulatorModal({
                     key={skill.skill_id}
                     className={`rounded-xl border p-3.5 transition ${
                       state.enabled
-                        ? "border-sky-400 bg-sky-50/50 dark:border-sky-500/50 dark:bg-sky-950/20"
-                        : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/60"
+                        ? "border-[#b9572d]/50 bg-[#f4dfd5]/40"
+                        : "border-[#ded3c2] bg-[#f7f1e8]/60"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -245,27 +243,27 @@ export function WhatIfSimulatorModal({
                               },
                             }))
                           }
-                          className="h-4 w-4 cursor-pointer rounded accent-zinc-900 dark:accent-zinc-100"
+                          className="h-4 w-4 cursor-pointer rounded accent-[#b9572d]"
                         />
-                        <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                        <span className="text-sm font-semibold text-[#2c241f]">
                           {skill.skill_name}
                         </span>
                         {skill.is_mandatory && (
-                          <span className="rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-300">
+                          <span className="rounded-full border border-[#dfc0b2] bg-[#f6e4dc] px-2 py-0.5 text-[10px] font-semibold text-[#93401f]">
                             Mandatory
                           </span>
                         )}
                       </label>
 
-                      <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      <span className="font-mono text-xs text-[#756b60]">
                         weight {skill.weight}
                       </span>
                     </div>
 
                     {state.enabled && (
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/70 pt-2.5 dark:border-zinc-800">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#ded3c2]/80 pt-2.5">
                         <div className="flex flex-1 items-center gap-2">
-                          <span className="text-xs text-zinc-600 dark:text-zinc-400">
+                          <span className="text-xs text-[#756b60]">
                             Proficiency
                           </span>
                           <input
@@ -283,14 +281,14 @@ export function WhatIfSimulatorModal({
                                 },
                               }))
                             }
-                            className="h-1.5 flex-1 cursor-pointer accent-sky-600"
+                            className="h-1.5 flex-1 cursor-pointer accent-[#737843]"
                           />
-                          <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-mono text-xs font-semibold text-[#2c241f]">
                             {state.proficiency}/5
                           </span>
                         </div>
 
-                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-700 dark:text-zinc-300">
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[#2c241f]">
                           <input
                             type="checkbox"
                             checked={state.verified}
@@ -303,9 +301,9 @@ export function WhatIfSimulatorModal({
                                 },
                               }))
                             }
-                            className="h-3.5 w-3.5 cursor-pointer accent-emerald-600"
+                            className="h-3.5 w-3.5 cursor-pointer accent-[#737843]"
                           />
-                          <BadgeCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          <BadgeCheck className="h-3.5 w-3.5 text-[#737843]" />
                           <span>Verified (+10%)</span>
                         </label>
                       </div>
@@ -318,14 +316,14 @@ export function WhatIfSimulatorModal({
         </div>
 
         {error && (
-          <p className="mt-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
+          <p className="mt-3 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-3 py-2 text-xs text-[#93401f]">
             {error}
           </p>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-          <p className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-            <Sparkles className="h-3.5 w-3.5 text-sky-500" />
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#ded3c2] pt-4">
+          <p className="flex items-center gap-1.5 text-[11px] text-[#756b60]">
+            <Sparkles className="h-3.5 w-3.5 text-[#b9572d]" />
             Live scores always come from PostgreSQL{" "}
             <code className="font-mono">v_student_internship_feed</code>.
           </p>
@@ -334,7 +332,7 @@ export function WhatIfSimulatorModal({
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-lg border border-zinc-300 px-3.5 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="cursor-pointer rounded-xl border border-[#ded3c2] px-3.5 py-2 text-xs font-medium text-[#756b60] transition hover:bg-[#eee6d7] hover:text-[#2c241f]"
             >
               Close
             </button>
@@ -343,7 +341,7 @@ export function WhatIfSimulatorModal({
                 type="button"
                 disabled={isApplying}
                 onClick={handlePersistSelected}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#b9572d] px-3.5 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f] disabled:opacity-50"
               >
                 {isApplying ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

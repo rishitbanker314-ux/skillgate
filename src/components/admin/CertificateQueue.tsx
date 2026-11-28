@@ -58,17 +58,17 @@ export function CertificateQueue({
   };
 
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+    <section className="flex flex-col gap-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-[#f3ead8] text-[#8c6223]">
             <ShieldCheck className="size-5" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="font-serif text-xl font-medium text-[#2c241f]">
               Certificate Verification Queue
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-[#756b60]">
               Approving sets{" "}
               <code className="font-mono">
                 certifications.verification_status = &apos;Verified&apos;
@@ -92,8 +92,8 @@ export function CertificateQueue({
         <div
           className={`rounded-xl border px-4 py-2.5 text-xs font-medium ${
             feedback.type === "err"
-              ? "border-red-300 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
-              : "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+              ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+              : "border-[#c2c8a3] bg-[#d9ddc2]/60 text-[#535931]"
           }`}
         >
           {feedback.text}
@@ -101,7 +101,7 @@ export function CertificateQueue({
       )}
 
       {pendingCertifications.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-zinc-300 px-4 py-8 text-center text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+        <div className="rounded-xl border border-dashed border-[#ded3c2] px-4 py-8 text-center text-xs text-[#756b60]">
           All student certificates have been reviewed. New student uploads will
           appear here with status <code className="font-mono">Pending</code>.
         </div>
@@ -112,19 +112,19 @@ export function CertificateQueue({
             return (
               <article
                 key={cert.cert_id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-950/60"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 p-4 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 flex-col gap-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h3 className="text-sm font-semibold text-[#2c241f]">
                       {cert.title}
                     </h3>
                     <StatusPill label={cert.skill_name} tone="blue" />
                     <StatusPill label="Pending" tone="amber" />
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                  <p className="text-xs text-[#756b60]">
                     Student:{" "}
-                    <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                    <span className="font-medium text-[#2c241f]">
                       {cert.student_name}
                     </span>{" "}
                     (<span className="font-mono">{cert.enrollment_no}</span>,{" "}
@@ -135,7 +135,7 @@ export function CertificateQueue({
                       href={cert.file_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2.5 py-1 font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                      className="inline-flex items-center gap-1 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-2.5 py-1 font-medium text-[#2c241f] hover:bg-[#e9dcc8]"
                     >
                       <span>Preview File</span>
                       <ExternalLink className="size-3" />
@@ -145,7 +145,7 @@ export function CertificateQueue({
                         href={cert.credential_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2.5 py-1 font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                        className="inline-flex items-center gap-1 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-2.5 py-1 font-medium text-[#2c241f] hover:bg-[#e9dcc8]"
                       >
                         <span>Credential URL</span>
                         <ExternalLink className="size-3" />
@@ -159,7 +159,7 @@ export function CertificateQueue({
                     type="button"
                     disabled={isReviewing}
                     onClick={() => handleReview(cert.cert_id, "Verified")}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#737843] px-3.5 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#5e6335] disabled:opacity-50"
                   >
                     {isBusy ? (
                       <Loader2 className="size-3.5 animate-spin" />
@@ -173,7 +173,7 @@ export function CertificateQueue({
                     type="button"
                     disabled={isReviewing}
                     onClick={() => handleReview(cert.cert_id, "Rejected")}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3.5 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900/60 dark:bg-zinc-900 dark:text-red-300"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#dfc0b2] bg-[#fbf8f2] px-3.5 py-2 text-xs font-semibold text-[#93401f] transition hover:bg-[#f6e4dc] disabled:opacity-50"
                   >
                     <XCircle className="size-3.5" />
                     <span>Reject</span>

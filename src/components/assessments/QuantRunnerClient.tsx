@@ -175,15 +175,17 @@ export function QuantRunnerClient({
 
   if (!application || context.error) {
     return (
-      <main className="mx-auto w-full max-w-4xl flex-1 space-y-4 px-4 py-10 sm:px-6">
-        <div className="rounded-2xl border border-red-300 bg-red-50 p-6 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200">
-          <h1 className="text-base font-semibold">Unable to Load Quant Round</h1>
-          <p className="mt-1 text-xs opacity-90">
+      <main className="mx-auto w-full max-w-4xl flex-1 space-y-4 px-4 py-10 sm:px-8">
+        <div className="rounded-2xl border border-[#dfc0b2] bg-[#f6e4dc] p-6 text-sm text-[#93401f]">
+          <h1 className="font-serif text-xl font-medium">
+            Unable to Load Quant Round
+          </h1>
+          <p className="mt-1 text-xs">
             {context.error ?? "Application context could not be resolved."}
           </p>
           <Link
             href="/student"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#b9572d] px-3.5 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Return to Student Portal
@@ -193,7 +195,6 @@ export function QuantRunnerClient({
     );
   }
 
-  // Result view (either newly graded or previously completed)
   if (result) {
     const statusBadge = getApplicationStatusBadge(result.updatedStatus);
     const nextRound = getNextRoundAction(
@@ -202,11 +203,11 @@ export function QuantRunnerClient({
     );
 
     return (
-      <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-6">
+      <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/student"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#756b60] transition hover:text-[#2c241f]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to My Applications
@@ -215,54 +216,57 @@ export function QuantRunnerClient({
         </div>
 
         <section
-          className={`rounded-2xl border p-6 shadow-sm ${
+          className={`rounded-2xl border p-6 shadow-2xs ${
             result.passed
-              ? "border-emerald-300 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/30"
-              : "border-red-300 bg-red-50/70 dark:border-red-900/60 dark:bg-red-950/30"
+              ? "border-[#c2c8a3] bg-[#d9ddc2]/50"
+              : "border-[#dfc0b2] bg-[#f6e4dc]"
           }`}
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               {result.passed ? (
-                <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-[#687343]" />
               ) : (
-                <XCircle className="mt-0.5 h-7 w-7 shrink-0 text-red-600 dark:text-red-400" />
+                <XCircle className="mt-0.5 h-7 w-7 shrink-0 text-[#93401f]" />
               )}
               <div>
-                <p className="text-[11px] font-semibold tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+                <p className="text-[11px] font-semibold tracking-wider text-[#756b60] uppercase">
                   Quant Aptitude Result • {application.company_name}
                 </p>
-                <h1 className="mt-0.5 text-xl font-bold text-zinc-900 dark:text-zinc-50">
+                <h1 className="mt-0.5 font-serif text-2xl font-medium text-[#2c241f]">
                   {result.passed
                     ? "Quant Round Passed"
                     : "Quant Cutoff Not Met"}
                 </h1>
-                <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">
-                  Role: <span className="font-semibold">{application.internship_title}</span>
+                <p className="mt-1 text-xs text-[#756b60]">
+                  Role:{" "}
+                  <span className="font-semibold text-[#2c241f]">
+                    {application.internship_title}
+                  </span>
                   {result.timedOut ? " • Auto-submitted at 10:00 timer expiry" : ""}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 bg-white px-4 py-3 text-right dark:border-zinc-800 dark:bg-zinc-950">
-              <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-4 py-3 text-right">
+              <p className="text-[11px] font-medium text-[#756b60]">
                 Server-Graded Score
               </p>
-              <p className="font-mono text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+              <p className="font-mono text-2xl font-bold text-[#2c241f]">
                 {result.scorePct}%
               </p>
-              <p className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="font-mono text-[11px] text-[#756b60]">
                 {result.correctCount}/{result.totalQuestions} correct • Cutoff{" "}
                 {result.cutoffPct}%
               </p>
             </div>
           </div>
 
-          <div className="mt-5 rounded-xl border border-zinc-200/80 bg-white/90 px-4 py-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/70">
+          <div className="mt-5 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-4 py-3 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-sky-600 dark:text-sky-400" />
-                <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                <ShieldCheck className="h-4 w-4 text-[#737843]" />
+                <span className="font-medium text-[#2c241f]">
                   PostgreSQL Trigger Outcome (
                   <code className="font-mono text-[11px]">
                     trg_advance_assessment_pipeline
@@ -272,7 +276,7 @@ export function QuantRunnerClient({
               </div>
               <StatusPill label={statusBadge.label} tone={statusBadge.tone} />
             </div>
-            <p className="mt-1.5 text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1.5 text-[#756b60]">
               {nextRound
                 ? nextRound.description
                 : result.updatedStatus === "Recruiter_Ready"
@@ -285,14 +289,14 @@ export function QuantRunnerClient({
           <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
             <Link
               href="/student"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-4 py-2 text-xs font-semibold text-[#2c241f] transition hover:bg-[#eee6d7]"
             >
               View My Applications
             </Link>
             {nextRound && (
               <Link
                 href={nextRound.href}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-sky-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#b9572d] px-4 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f]"
               >
                 <span>{nextRound.label}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -302,52 +306,50 @@ export function QuantRunnerClient({
         </section>
 
         {result.feedback.length > 0 && (
-          <section className="space-y-3 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <section className="space-y-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs">
+            <h2 className="font-serif text-lg font-medium text-[#2c241f]">
               Answer Breakdown
             </h2>
             <div className="space-y-3">
               {result.feedback.map((item, idx) => (
                 <div
                   key={item.question_id}
-                  className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
+                  className="rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/65 p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                    <span className="font-mono text-[11px] font-semibold text-[#756b60]">
                       Q{idx + 1} • {item.topic} ({item.difficulty})
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         item.is_correct
-                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                          : "bg-red-500/15 text-red-700 dark:text-red-300"
+                          ? "bg-[#d9ddc2] text-[#535931]"
+                          : "bg-[#f6e4dc] text-[#93401f]"
                       }`}
                     >
                       {item.is_correct ? "Correct" : "Incorrect"}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  <p className="mt-2 text-sm font-medium text-[#2c241f]">
                     {item.prompt}
                   </p>
                   <div className="mt-2 space-y-1 text-xs">
-                    <p className="text-zinc-600 dark:text-zinc-400">
+                    <p className="text-[#756b60]">
                       Your answer:{" "}
-                      <span className="font-medium text-zinc-900 dark:text-zinc-200">
+                      <span className="font-medium text-[#2c241f]">
                         {item.selected_index !== null
                           ? item.options[item.selected_index] ?? "Unanswered"
                           : "Not answered"}
                       </span>
                     </p>
-                    <p className="text-emerald-700 dark:text-emerald-300">
+                    <p className="text-[#535931]">
                       Correct answer:{" "}
                       <span className="font-semibold">
                         {item.options[item.correct_index]}
                       </span>
                     </p>
                     {item.explanation && (
-                      <p className="pt-1 text-zinc-500 dark:text-zinc-400">
-                        {item.explanation}
-                      </p>
+                      <p className="pt-1 text-[#756b60]">{item.explanation}</p>
                     )}
                   </div>
                 </div>
@@ -362,20 +364,22 @@ export function QuantRunnerClient({
   if (!context.canStartQuant || questions.length === 0) {
     const statusBadge = getApplicationStatusBadge(application.status);
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-4 py-10 sm:px-6">
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-4 py-10 sm:px-8">
+        <div className="rounded-2xl border border-[#dfd0b3] bg-[#f3ead8] p-6 text-sm text-[#2c241f]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-base font-semibold">Quant Round Unavailable</h1>
+            <h1 className="font-serif text-xl font-medium">
+              Quant Round Unavailable
+            </h1>
             <StatusPill label={statusBadge.label} tone={statusBadge.tone} />
           </div>
-          <p className="mt-2 text-xs opacity-90">
+          <p className="mt-2 text-xs text-[#756b60]">
             {questions.length === 0 && context.canStartQuant
               ? "No Quant questions are configured in question_bank yet."
               : `This application (${application.internship_title}) is currently '${application.status}'. Quant Aptitude can only be taken when status is Quant_Round or Shortlisted (with require_quant enabled).`}
           </p>
           <Link
             href="/student"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#b9572d] px-3.5 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Return to Student Portal
@@ -391,30 +395,29 @@ export function QuantRunnerClient({
   const selectedOption = answers[String(activeQuestion.question_id)] ?? null;
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-6">
-      {/* Header & Countdown Timer */}
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70">
+    <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-8 pb-24 sm:px-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/student"
-              className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#756b60] transition hover:text-[#2c241f]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Exit
             </Link>
-            <span className="text-zinc-300 dark:text-zinc-700">/</span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <span className="text-[#ded3c2]">/</span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#756b60]">
               <Building2 className="h-3.5 w-3.5" />
               {application.company_name}
             </span>
           </div>
-          <h1 className="mt-1 text-lg font-bold text-zinc-900 dark:text-zinc-50">
+          <h1 className="mt-1 font-serif text-2xl font-medium text-[#2c241f]">
             Quant Aptitude Round — {application.internship_title}
           </h1>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-[#756b60]">
             {questions.length} MCQs • Passing threshold:{" "}
-            <span className="font-mono font-semibold text-zinc-700 dark:text-zinc-300">
+            <span className="font-mono font-semibold text-[#2c241f]">
               {application.min_quant_pct}%
             </span>{" "}
             • Server-graded into{" "}
@@ -422,50 +425,51 @@ export function QuantRunnerClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div
-            className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-base font-bold ${
-              isUrgent
-                ? "border-red-400 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/60 dark:text-red-300"
-                : "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-200"
-            }`}
-            aria-live="polite"
-          >
-            <Clock className="h-4 w-4" />
-            <span>{formatClock(secondsLeft)}</span>
-          </div>
+        <div
+          className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-base font-bold ${
+            isUrgent
+              ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+              : "border-[#c1d0db] bg-[#dce5eb] text-[#455b6c]"
+          }`}
+          aria-live="polite"
+        >
+          <Clock className="h-4 w-4" />
+          <span>{formatClock(secondsLeft)}</span>
         </div>
       </header>
 
       {submitError && (
-        <div className="flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+        <div className="flex items-center gap-2 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-4 py-3 text-xs font-medium text-[#93401f]">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>{submitError}</span>
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Main Question Card */}
-        <section className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm lg:col-span-8 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3 dark:border-zinc-800">
-            <span className="font-mono text-xs font-semibold text-sky-700 dark:text-sky-300">
+        <section className="space-y-5 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ded3c2] pb-3">
+            <span className="font-mono text-xs font-semibold text-[#b9572d]">
               Question {currentIdx + 1} of {questions.length}
             </span>
             <div className="flex items-center gap-2 text-[11px] font-medium">
-              <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="rounded-md bg-[#eee6d7] px-2 py-0.5 text-[#2c241f]">
                 {activeQuestion.topic}
               </span>
-              <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-amber-700 dark:text-amber-300">
+              <span className="rounded-md bg-[#f3ead8] px-2 py-0.5 text-[#8c6223]">
                 {activeQuestion.difficulty}
               </span>
             </div>
           </div>
 
-          <p className="text-base leading-relaxed font-medium text-zinc-900 dark:text-zinc-100">
+          <p className="text-base leading-relaxed font-medium text-[#2c241f]">
             {activeQuestion.prompt}
           </p>
 
-          <div className="space-y-2.5" role="radiogroup" aria-label="Answer options">
+          <div
+            className="space-y-2.5"
+            role="radiogroup"
+            aria-label="Answer options"
+          >
             {activeQuestion.options.map((optionText, optionIdx) => {
               const isSelected = selectedOption === optionIdx;
               const letter = String.fromCharCode(65 + optionIdx);
@@ -482,15 +486,15 @@ export function QuantRunnerClient({
                   }
                   className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3.5 text-left text-sm transition ${
                     isSelected
-                      ? "border-sky-600 bg-sky-50 text-sky-950 ring-1 ring-sky-600 dark:border-sky-400 dark:bg-sky-950/40 dark:text-sky-100 dark:ring-sky-400"
-                      : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/50"
+                      ? "border-[#b9572d] bg-[#f4dfd5]/45 text-[#2c241f] ring-1 ring-[#b9572d]"
+                      : "border-[#ded3c2] bg-[#f7f1e8]/60 text-[#2c241f] hover:bg-[#eee6d7]/70"
                   }`}
                 >
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
                       isSelected
-                        ? "bg-sky-600 text-white dark:bg-sky-500 dark:text-zinc-950"
-                        : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        ? "bg-[#b9572d] text-[#fbf8f2]"
+                        : "bg-[#eee6d7] text-[#756b60]"
                     }`}
                   >
                     {letter}
@@ -501,13 +505,13 @@ export function QuantRunnerClient({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ded3c2] pt-4">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={currentIdx === 0 || isSubmitting}
                 onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-3 py-2 text-xs font-semibold text-[#2c241f] transition hover:bg-[#eee6d7] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Previous
@@ -523,7 +527,7 @@ export function QuantRunnerClient({
                       return next;
                     })
                   }
-                  className="cursor-pointer rounded-lg px-2.5 py-2 text-xs font-medium text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  className="cursor-pointer rounded-xl px-2.5 py-2 text-xs font-medium text-[#756b60] transition hover:text-[#2c241f]"
                 >
                   Clear choice
                 </button>
@@ -537,7 +541,7 @@ export function QuantRunnerClient({
                 onClick={() =>
                   setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))
                 }
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-[#b9572d] px-4 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f]"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -547,7 +551,7 @@ export function QuantRunnerClient({
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => void submitAssessment(false)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#737843] px-4 py-2 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#5e6335] disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -560,13 +564,12 @@ export function QuantRunnerClient({
           </div>
         </section>
 
-        {/* Navigator Sidebar */}
-        <aside className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm lg:col-span-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <aside className="space-y-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs lg:col-span-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+            <h2 className="text-xs font-semibold tracking-wider text-[#756b60] uppercase">
               Question Palette
             </h2>
-            <span className="font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <span className="font-mono text-xs font-semibold text-[#2c241f]">
               {answeredCount}/{questions.length} answered
             </span>
           </div>
@@ -581,12 +584,12 @@ export function QuantRunnerClient({
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => setCurrentIdx(idx)}
-                  className={`cursor-pointer rounded-lg border py-2 font-mono text-xs font-semibold transition ${
+                  className={`cursor-pointer rounded-xl border py-2 font-mono text-xs font-semibold transition ${
                     isCurrent
-                      ? "border-sky-600 bg-sky-600 text-white dark:border-sky-400 dark:bg-sky-500 dark:text-zinc-950"
+                      ? "border-[#b9572d] bg-[#b9572d] text-[#fbf8f2]"
                       : isAnswered
-                        ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                        : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400"
+                        ? "border-[#c2c8a3] bg-[#d9ddc2]/70 text-[#535931]"
+                        : "border-[#ded3c2] bg-[#f7f1e8] text-[#756b60] hover:bg-[#eee6d7]"
                   }`}
                 >
                   {idx + 1}
@@ -595,7 +598,7 @@ export function QuantRunnerClient({
             })}
           </div>
 
-          <div className="space-y-2 border-t border-zinc-200 pt-4 text-[11px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+          <div className="space-y-2 border-t border-[#ded3c2] pt-4 text-[11px] text-[#756b60]">
             <p>
               Answers are verified strictly on the server against{" "}
               <code className="font-mono">question_bank</code>. Passing advances{" "}
@@ -608,7 +611,7 @@ export function QuantRunnerClient({
             type="button"
             disabled={isSubmitting}
             onClick={() => void submitAssessment(false)}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#737843] px-4 py-2.5 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#5e6335] disabled:opacity-50"
           >
             {isSubmitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />

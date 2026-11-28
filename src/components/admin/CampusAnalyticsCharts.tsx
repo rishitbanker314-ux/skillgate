@@ -17,7 +17,7 @@ import {
 import type { RejectionBreakdownItem } from "@/lib/admin/data";
 import type { CampusSkillGapRow } from "@/types/database";
 
-const PIE_COLORS = ["#ef4444", "#f97316", "#f59e0b", "#0ea5e9", "#10b981"];
+const PIE_COLORS = ["#b9572d", "#737843", "#8298aa", "#c8724b", "#9c8873"];
 
 function useIsMounted(): boolean {
   return useSyncExternalStore(
@@ -76,12 +76,12 @@ export function CampusAnalyticsCharts({
 
   return (
     <section className="grid gap-6 lg:grid-cols-12">
-      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm lg:col-span-7 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-7">
         <div>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+          <h2 className="font-serif text-xl font-medium text-[#2c241f]">
             Top Demanded vs. Missing Skills
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-[#756b60]">
             Powered by PostgreSQL View{" "}
             <code className="font-mono">v_campus_skill_gap</code>.
           </p>
@@ -89,9 +89,9 @@ export function CampusAnalyticsCharts({
 
         <div className="h-72 w-full">
           {!mounted ? (
-            <div className="h-full w-full animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />
+            <div className="h-full w-full animate-pulse rounded-xl bg-[#eee6d7]" />
           ) : chartSkills.length === 0 ? (
-            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-zinc-300 text-xs text-zinc-500 dark:border-zinc-700">
+            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-[#ded3c2] text-xs text-[#756b60]">
               No skill gap data available yet.
             </div>
           ) : (
@@ -100,34 +100,42 @@ export function CampusAnalyticsCharts({
                 data={chartSkills}
                 margin={{ top: 10, right: 12, left: -12, bottom: 20 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#52525b33" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#ded3c2" />
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fill: "#756b60" }}
                   interval={0}
                   angle={-20}
                   textAnchor="end"
                   height={50}
                 />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#756b60" }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#fbf8f2",
+                    borderColor: "#ded3c2",
+                    borderRadius: "12px",
+                    color: "#2c241f",
+                    fontSize: "12px",
+                  }}
+                />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Bar
                   dataKey="demand"
                   name="Internship Demand"
-                  fill="#0ea5e9"
+                  fill="#8298aa"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="supply"
                   name="Student Supply"
-                  fill="#10b981"
+                  fill="#737843"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="gap"
                   name="Skill Gap"
-                  fill="#ef4444"
+                  fill="#b9572d"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
@@ -136,12 +144,12 @@ export function CampusAnalyticsCharts({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs lg:col-span-5">
         <div>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+          <h2 className="font-serif text-xl font-medium text-[#2c241f]">
             Rejection Reason Breakdown
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-[#756b60]">
             {rejectionBreakdown.length > 0
               ? "Aggregated from trigger-computed rejection reasons."
               : `No rejections recorded across ${applicationSummary.total} application(s) yet.`}
@@ -150,9 +158,9 @@ export function CampusAnalyticsCharts({
 
         <div className="h-56 w-full">
           {!mounted ? (
-            <div className="h-full w-full animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />
+            <div className="h-full w-full animate-pulse rounded-xl bg-[#eee6d7]" />
           ) : pieData.length === 0 ? (
-            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-zinc-300 px-4 text-center text-xs text-zinc-500 dark:border-zinc-700">
+            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-[#ded3c2] px-4 text-center text-xs text-[#756b60]">
               Submit applications from the Student Portal to populate rejection
               and funnel distributions.
             </div>
@@ -176,7 +184,15 @@ export function CampusAnalyticsCharts({
                     />
                   ))}
                 </Pie>
-                <Tooltip />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#fbf8f2",
+                    borderColor: "#ded3c2",
+                    borderRadius: "12px",
+                    color: "#2c241f",
+                    fontSize: "12px",
+                  }}
+                />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
               </PieChart>
             </ResponsiveContainer>
@@ -184,13 +200,13 @@ export function CampusAnalyticsCharts({
         </div>
 
         {rejectionBreakdown.length > 0 && (
-          <ul className="flex flex-col gap-1.5 border-t border-zinc-200 pt-3 text-xs dark:border-zinc-800">
+          <ul className="flex flex-col gap-1.5 border-t border-[#ded3c2] pt-3 text-xs">
             {rejectionBreakdown.slice(0, 4).map((item, idx) => (
               <li
                 key={item.reason}
                 className="flex items-center justify-between gap-2"
               >
-                <span className="flex min-w-0 items-center gap-2 truncate text-zinc-700 dark:text-zinc-300">
+                <span className="flex min-w-0 items-center gap-2 truncate text-[#756b60]">
                   <span
                     className="size-2 shrink-0 rounded-full"
                     style={{
@@ -199,7 +215,7 @@ export function CampusAnalyticsCharts({
                   />
                   <span className="truncate">{item.reason}</span>
                 </span>
-                <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+                <span className="font-mono font-semibold text-[#2c241f]">
                   {item.count}
                 </span>
               </li>

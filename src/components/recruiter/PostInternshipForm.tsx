@@ -155,13 +155,13 @@ export function PostInternshipForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60"
+      className="flex flex-col gap-6 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs"
     >
       <div>
-        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        <h2 className="font-serif text-xl font-medium text-[#2c241f]">
           Post New Internship (Rule-Based Matching)
         </h2>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-[#756b60]">
           Cutoffs, AI resume rules, round gates, and skill weights configured
           here are enforced automatically by PostgreSQL Views &amp; Triggers.
         </p>
@@ -171,7 +171,7 @@ export function PostInternshipForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="post-title"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Internship Title
           </label>
@@ -182,14 +182,14 @@ export function PostInternshipForm({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Backend & Distributed Systems Intern"
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           />
         </div>
 
         <div>
           <label
             htmlFor="post-stipend"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Stipend (₹ / month)
           </label>
@@ -199,14 +199,14 @@ export function PostInternshipForm({
             min="0"
             value={stipend}
             onChange={(e) => setStipend(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           />
         </div>
 
         <div>
           <label
             htmlFor="post-mode"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Work Mode
           </label>
@@ -214,7 +214,7 @@ export function PostInternshipForm({
             id="post-mode"
             value={mode}
             onChange={(e) => setMode(e.target.value as InternshipMode)}
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           >
             <option value="Hybrid">Hybrid</option>
             <option value="Remote">Remote</option>
@@ -225,7 +225,7 @@ export function PostInternshipForm({
         <div className="sm:col-span-3">
           <label
             htmlFor="post-desc"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Role Description
           </label>
@@ -235,14 +235,14 @@ export function PostInternshipForm({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Design PostgreSQL schemas, build REST APIs, and optimize queries."
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           />
         </div>
 
         <div>
           <label
             htmlFor="post-deadline"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Application Deadline
           </label>
@@ -252,16 +252,16 @@ export function PostInternshipForm({
             required
             value={deadline}
             onChange={(e) => setDeadline(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#f7f1e8]/70 px-3 py-2 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           />
         </div>
       </div>
 
-      <div className="grid gap-4 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+      <div className="grid gap-4 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/55 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label
             htmlFor="post-cgpa"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Min CGPA
           </label>
@@ -273,14 +273,14 @@ export function PostInternshipForm({
             max="10"
             value={minCgpa}
             onChange={(e) => setMinCgpa(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-3 py-1.5 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           />
         </div>
 
         <div>
           <label
             htmlFor="post-backlogs"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Max Backlogs
           </label>
@@ -291,14 +291,14 @@ export function PostInternshipForm({
             max="20"
             value={maxBacklogs}
             onChange={(e) => setMaxBacklogs(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-3 py-1.5 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           />
         </div>
 
         <div>
           <label
             htmlFor="post-match-threshold"
-            className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+            className="mb-1 block text-xs font-medium text-[#756b60]"
           >
             Min Match Threshold (%)
           </label>
@@ -309,12 +309,12 @@ export function PostInternshipForm({
             max="100"
             value={minMatchThreshold}
             onChange={(e) => setMinMatchThreshold(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+            className="w-full rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-3 py-1.5 text-sm text-[#2c241f] outline-none focus:border-[#b9572d]"
           />
         </div>
 
         <div>
-          <span className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+          <span className="mb-1 block text-xs font-medium text-[#756b60]">
             Allowed Departments
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -325,10 +325,10 @@ export function PostInternshipForm({
                   key={dept}
                   type="button"
                   onClick={() => toggleDepartment(dept)}
-                  className={`cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
                     selected
-                      ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
-                      : "border-zinc-300 bg-white text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400"
+                      ? "border-[#b9572d] bg-[#b9572d] text-[#fbf8f2]"
+                      : "border-[#ded3c2] bg-[#fbf8f2] text-[#756b60] hover:bg-[#e9dcc8]"
                   }`}
                 >
                   {dept}
@@ -340,17 +340,17 @@ export function PostInternshipForm({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+        <div className="flex flex-col gap-3 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/55 p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+            <span className="text-xs font-semibold text-[#2c241f]">
               AI Resume Integrity Gate
             </span>
-            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#2c241f]">
               <input
                 type="checkbox"
                 checked={strictAiRejection}
                 onChange={(e) => setStrictAiRejection(e.target.checked)}
-                className="h-4 w-4 cursor-pointer accent-red-600"
+                className="h-4 w-4 cursor-pointer accent-[#93401f]"
               />
               <span>strict_ai_rejection</span>
             </label>
@@ -358,7 +358,7 @@ export function PostInternshipForm({
           <div className="flex items-center gap-3">
             <label
               htmlFor="post-ai-cap"
-              className="text-xs text-zinc-600 dark:text-zinc-400"
+              className="text-xs text-[#756b60]"
             >
               max_ai_resume_score (%)
             </label>
@@ -369,24 +369,24 @@ export function PostInternshipForm({
               max="100"
               value={maxAiResumeScore}
               onChange={(e) => setMaxAiResumeScore(e.target.value)}
-              className="w-24 rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-24 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-2.5 py-1.5 text-sm text-[#2c241f]"
             />
           </div>
         </div>
 
-        <div className="flex flex-col gap-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
-          <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+        <div className="flex flex-col gap-2.5 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/55 p-4">
+          <span className="text-xs font-semibold text-[#2c241f]">
             Assessment Round Gates &amp; Cutoffs
           </span>
 
           <div className="grid gap-2 sm:grid-cols-3">
-            <div className="rounded-lg border border-zinc-200 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] p-2.5">
+              <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#2c241f]">
                 <input
                   type="checkbox"
                   checked={requireQuant}
                   onChange={(e) => setRequireQuant(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer accent-sky-600"
+                  className="h-3.5 w-3.5 cursor-pointer accent-[#737843]"
                 />
                 <span>Quant</span>
               </label>
@@ -398,17 +398,17 @@ export function PostInternshipForm({
                 value={minQuantPct}
                 onChange={(e) => setMinQuantPct(e.target.value)}
                 aria-label="Minimum Quant percentage"
-                className="mt-2 w-full rounded border border-zinc-300 bg-zinc-50 px-2 py-1 text-xs disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-950"
+                className="mt-2 w-full rounded-lg border border-[#ded3c2] bg-[#f7f1e8] px-2 py-1 text-xs disabled:opacity-40"
               />
             </div>
 
-            <div className="rounded-lg border border-zinc-200 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] p-2.5">
+              <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#2c241f]">
                 <input
                   type="checkbox"
                   checked={requireCoding}
                   onChange={(e) => setRequireCoding(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer accent-sky-600"
+                  className="h-3.5 w-3.5 cursor-pointer accent-[#737843]"
                 />
                 <span>Coding</span>
               </label>
@@ -420,17 +420,17 @@ export function PostInternshipForm({
                 value={minCodingPct}
                 onChange={(e) => setMinCodingPct(e.target.value)}
                 aria-label="Minimum Coding percentage"
-                className="mt-2 w-full rounded border border-zinc-300 bg-zinc-50 px-2 py-1 text-xs disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-950"
+                className="mt-2 w-full rounded-lg border border-[#ded3c2] bg-[#f7f1e8] px-2 py-1 text-xs disabled:opacity-40"
               />
             </div>
 
-            <div className="rounded-lg border border-zinc-200 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200">
+            <div className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] p-2.5">
+              <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#2c241f]">
                 <input
                   type="checkbox"
                   checked={requireMock}
                   onChange={(e) => setRequireMock(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer accent-sky-600"
+                  className="h-3.5 w-3.5 cursor-pointer accent-[#737843]"
                 />
                 <span>AI Mock</span>
               </label>
@@ -442,16 +442,16 @@ export function PostInternshipForm({
                 value={minMockScore}
                 onChange={(e) => setMinMockScore(e.target.value)}
                 aria-label="Minimum Mock Interview score"
-                className="mt-2 w-full rounded border border-zinc-300 bg-zinc-50 px-2 py-1 text-xs disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-950"
+                className="mt-2 w-full rounded-lg border border-[#ded3c2] bg-[#f7f1e8] px-2 py-1 text-xs disabled:opacity-40"
               />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+      <div className="flex flex-col gap-3 rounded-xl border border-[#ded3c2] bg-[#eee6d7]/55 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+          <span className="text-xs font-semibold text-[#2c241f]">
             Required &amp; Weighted Skills ({skillRules.length})
           </span>
           {remainingSkills.length > 0 && (
@@ -460,7 +460,7 @@ export function PostInternshipForm({
                 aria-label="Add skill to internship"
                 value={effectiveSkillToAdd}
                 onChange={(e) => setSkillToAdd(e.target.value)}
-                className="rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                className="rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-2.5 py-1.5 text-xs text-[#2c241f]"
               >
                 {remainingSkills.map((skill) => (
                   <option key={skill.skill_id} value={skill.skill_id}>
@@ -471,7 +471,7 @@ export function PostInternshipForm({
               <button
                 type="button"
                 onClick={handleAddSkillRule}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-2.5 py-1.5 text-xs font-semibold text-[#2c241f] hover:bg-[#e9dcc8]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add</span>
@@ -484,13 +484,13 @@ export function PostInternshipForm({
           {skillRules.map((rule) => (
             <div
               key={rule.skill_id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900"
+              className="flex items-center justify-between gap-3 rounded-xl border border-[#ded3c2] bg-[#fbf8f2] px-3 py-2"
             >
               <div className="flex min-w-0 items-center gap-2">
-                <span className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <span className="truncate text-xs font-semibold text-[#2c241f]">
                   {rule.skill_name}
                 </span>
-                <label className="flex cursor-pointer items-center gap-1 text-[11px] text-zinc-600 dark:text-zinc-400">
+                <label className="flex cursor-pointer items-center gap-1 text-[11px] text-[#756b60]">
                   <input
                     type="checkbox"
                     checked={rule.is_mandatory}
@@ -503,7 +503,7 @@ export function PostInternshipForm({
                         )
                       )
                     }
-                    className="h-3.5 w-3.5 cursor-pointer accent-red-600"
+                    className="h-3.5 w-3.5 cursor-pointer accent-[#93401f]"
                   />
                   <span>Mandatory</span>
                 </label>
@@ -512,7 +512,7 @@ export function PostInternshipForm({
               <div className="flex shrink-0 items-center gap-2">
                 <label
                   htmlFor={`weight-${rule.skill_id}`}
-                  className="text-[11px] text-zinc-500"
+                  className="text-[11px] text-[#756b60]"
                 >
                   Weight
                 </label>
@@ -535,7 +535,7 @@ export function PostInternshipForm({
                       )
                     );
                   }}
-                  className="w-14 rounded border border-zinc-300 bg-zinc-50 px-2 py-1 text-center font-mono text-xs dark:border-zinc-700 dark:bg-zinc-950"
+                  className="w-14 rounded-lg border border-[#ded3c2] bg-[#f7f1e8] px-2 py-1 text-center font-mono text-xs"
                 />
                 <button
                   type="button"
@@ -545,7 +545,7 @@ export function PostInternshipForm({
                       prev.filter((r) => r.skill_id !== rule.skill_id)
                     )
                   }
-                  className="cursor-pointer rounded p-1 text-zinc-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
+                  className="cursor-pointer rounded p-1 text-[#756b60] hover:bg-[#f6e4dc] hover:text-[#93401f]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -557,10 +557,10 @@ export function PostInternshipForm({
 
       {feedback && (
         <p
-          className={`rounded-lg border px-3 py-2 text-xs ${
+          className={`rounded-xl border px-3 py-2 text-xs ${
             feedback.type === "err"
-              ? "border-red-300 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
-              : "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+              ? "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]"
+              : "border-[#c2c8a3] bg-[#d9ddc2]/60 text-[#535931]"
           }`}
         >
           {feedback.text}
@@ -571,7 +571,7 @@ export function PostInternshipForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#b9572d] px-5 py-2.5 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#93401f] disabled:opacity-50"
         >
           {isSubmitting ? (
             <Loader2 className="h-4 w-4 animate-spin" />

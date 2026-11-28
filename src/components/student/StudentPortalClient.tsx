@@ -29,25 +29,25 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
   const latestScan = data.resumeScans[0] ?? null;
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-8 sm:px-6">
+    <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-8 sm:px-8">
       <SqlInspectorHydrator
         events={data.initialTrace}
         traceKey={`student-${data.student.student_id}-${data.feed.length}-${data.applications.length}-${data.certifications.length}-${data.resumeScans.length}`}
       />
 
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs">
         <div>
-          <div className="flex items-center gap-2 text-xs font-medium text-sky-600 dark:text-sky-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#737843]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Student Portal</span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight text-[#2c241f]">
             Welcome back, {data.student.full_name}
           </h1>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            All eligibility cutoffs, weighted match scores, and skill gaps are
+          <p className="mt-1 text-sm text-[#756b60]">
+            Eligibility cutoffs, weighted match scores, and skill gaps are
             computed live by PostgreSQL{" "}
-            <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs dark:bg-zinc-800">
+            <code className="rounded bg-[#eee6d7] px-1.5 py-0.5 font-mono text-xs text-[#2c241f]">
               v_student_internship_feed
             </code>
             .
@@ -59,7 +59,7 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
             <button
               type="button"
               onClick={() => setActiveTab("integrity")}
-              className="cursor-pointer rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="cursor-pointer rounded-xl border border-[#ded3c2] bg-[#eee6d7]/70 px-3.5 py-2 text-xs font-medium text-[#2c241f] transition hover:bg-[#e9dcc8]"
             >
               Resume AI Score:{" "}
               <span className="font-mono font-semibold">
@@ -69,9 +69,9 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
           )}
           <Link
             href="/student/practice"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-zinc-50 px-4 py-2.5 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#737843] px-4 py-2.5 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#5e6335]"
           >
-            <Mic className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+            <Mic className="h-4 w-4" />
             <span>Practice AI Interview</span>
           </Link>
         </div>
@@ -90,17 +90,17 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
           <div
             role="tablist"
             aria-label="Student Portal Sections"
-            className="flex flex-wrap gap-1 rounded-xl border border-zinc-200 bg-white p-1 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60"
+            className="flex flex-wrap gap-1 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-1.5 shadow-2xs"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === "feed"}
               onClick={() => setActiveTab("feed")}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition ${
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 activeTab === "feed"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-[#b9572d] text-[#fbf8f2]"
+                  : "text-[#756b60] hover:bg-[#eee6d7]/60 hover:text-[#2c241f]"
               }`}
             >
               <Briefcase className="h-3.5 w-3.5" />
@@ -112,10 +112,10 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
               role="tab"
               aria-selected={activeTab === "applications"}
               onClick={() => setActiveTab("applications")}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition ${
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 activeTab === "applications"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-[#b9572d] text-[#fbf8f2]"
+                  : "text-[#756b60] hover:bg-[#eee6d7]/60 hover:text-[#2c241f]"
               }`}
             >
               <ClipboardList className="h-3.5 w-3.5" />
@@ -127,10 +127,10 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
               role="tab"
               aria-selected={activeTab === "integrity"}
               onClick={() => setActiveTab("integrity")}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition ${
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 activeTab === "integrity"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-[#b9572d] text-[#fbf8f2]"
+                  : "text-[#756b60] hover:bg-[#eee6d7]/60 hover:text-[#2c241f]"
               }`}
             >
               <FileCheck2 className="h-3.5 w-3.5" />

@@ -3,16 +3,12 @@ import type { ApplicationStatus, VerificationStatus } from "@/types/database";
 export type SemanticTone = "red" | "orange" | "amber" | "blue" | "green" | "neutral";
 
 const TONE_CLASSES: Record<SemanticTone, string> = {
-  red: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
-  orange:
-    "border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300",
-  amber:
-    "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  blue: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  green:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  neutral:
-    "border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+  red: "border-[#dfc0b2] bg-[#f6e4dc] text-[#93401f]",
+  orange: "border-[#e6ccb9] bg-[#f8ece4] text-[#b9572d]",
+  amber: "border-[#dfd0b3] bg-[#f3ead8] text-[#8c6223]",
+  blue: "border-[#c1d0db] bg-[#dce5eb] text-[#455b6c]",
+  green: "border-[#c2c8a3] bg-[#d9ddc2]/70 text-[#535931]",
+  neutral: "border-[#ded3c2] bg-[#eee6d7] text-[#756b60]",
 };
 
 /**

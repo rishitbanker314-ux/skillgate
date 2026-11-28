@@ -22,19 +22,10 @@ const ROLE_ICONS: Record<UserRole, typeof GraduationCap> = {
   admin: ShieldCheck,
 };
 
-const ROLE_ACCENTS: Record<UserRole, string> = {
-  student:
-    "border-sky-200 hover:border-sky-400 dark:border-sky-900/60 dark:hover:border-sky-500/70",
-  recruiter:
-    "border-emerald-200 hover:border-emerald-400 dark:border-emerald-900/60 dark:hover:border-emerald-500/70",
-  admin:
-    "border-amber-200 hover:border-amber-400 dark:border-amber-900/60 dark:hover:border-amber-500/70",
-};
-
 const ROLE_ICON_BG: Record<UserRole, string> = {
-  student: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-  recruiter: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  admin: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  student: "bg-[#dce5eb] text-[#455b6c]",
+  recruiter: "bg-[#d9ddc2] text-[#535931]",
+  admin: "bg-[#f4dfd5] text-[#93401f]",
 };
 
 export function DemoRoleSwitcher({
@@ -67,17 +58,17 @@ export function DemoRoleSwitcher({
   };
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+    <section className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-6 shadow-2xs">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex items-center rounded-full border border-[#c2c8a3] bg-[#d9ddc2]/70 px-2.5 py-0.5 text-xs font-medium text-[#535931]">
             1-Click Cookie Session Switcher
           </span>
-          <h2 className="mt-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+          <h2 className="mt-2 font-serif text-xl font-medium text-[#2c241f]">
             Demo Role Switcher
           </h2>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Instantly impersonate seeded PostgreSQL accounts across all three
+          <p className="mt-1 text-sm text-[#756b60]">
+            Instantly switch between seeded PostgreSQL accounts across all three
             SkillGate portals.
           </p>
         </div>
@@ -85,7 +76,7 @@ export function DemoRoleSwitcher({
         {activeSession && (
           <Link
             href={DEMO_PERSONAS[activeSession.role].portalHref}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#b9572d] px-3.5 py-2 text-xs font-medium text-[#fbf8f2] transition hover:bg-[#93401f]"
           >
             <span>Open {activeSession.role} portal</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -94,7 +85,7 @@ export function DemoRoleSwitcher({
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300">
+        <div className="mb-4 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-3.5 py-2.5 text-xs text-[#93401f]">
           {error}
         </div>
       )}
@@ -114,43 +105,46 @@ export function DemoRoleSwitcher({
               type="button"
               disabled={isPending}
               onClick={() => handleSwitch(roleKey)}
-              className={`group flex flex-col justify-between rounded-xl border p-4 text-left transition ${
+              className={`group flex cursor-pointer flex-col justify-between rounded-xl border p-4 text-left transition ${
                 isCurrent
-                  ? "border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900 dark:border-zinc-100 dark:bg-zinc-900 dark:ring-zinc-100"
-                  : `bg-white dark:bg-zinc-950/60 ${ROLE_ACCENTS[roleKey]}`
+                  ? "border-[#b9572d] bg-[#eee6d7]/80 ring-1 ring-[#b9572d]"
+                  : "border-[#ded3c2] bg-[#f7f1e8]/60 hover:border-[#b9572d]/60 hover:bg-[#eee6d7]/50"
               } disabled:opacity-60`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-lg ${ROLE_ICON_BG[roleKey]}`}
+                    className={`flex h-9 w-9 items-center justify-center rounded-xl ${ROLE_ICON_BG[roleKey]}`}
                   >
                     <Icon className="h-4 w-4" />
                   </span>
                   {isLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-zinc-500" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#756b60]" />
                   ) : isCurrent ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#d9ddc2] px-2 py-0.5 text-[11px] font-medium text-[#535931]">
                       <CheckCircle2 className="h-3 w-3" />
                       Active
                     </span>
                   ) : null}
                 </div>
 
-                <p className="mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <p className="mt-3 text-sm font-semibold text-[#2c241f]">
                   {persona.label}
                 </p>
-                <p className="mt-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                <p className="mt-0.5 text-xs font-medium text-[#756b60]">
                   {persona.title}
                 </p>
-                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs text-[#756b60]">
                   {persona.description}
                 </p>
               </div>
 
-              <p className="mt-3 truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                {persona.email}
-              </p>
+              <div className="mt-4 flex items-center justify-between border-t border-[#ded3c2]/80 pt-2.5 text-[11px] font-medium text-[#756b60]">
+                <span className="truncate font-mono">{persona.email}</span>
+                <span className="text-[#b9572d] transition group-hover:translate-x-0.5">
+                  →
+                </span>
+              </div>
             </button>
           );
         })}
