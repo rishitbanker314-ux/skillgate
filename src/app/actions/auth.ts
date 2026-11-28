@@ -10,6 +10,7 @@ import {
 import { createTraceEvent } from "@/lib/inspector/trace";
 import {
   normalizeProfileUrl,
+  saveExtendedProfile,
   savePendingRegistrationDraft,
 } from "@/lib/profile/store";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -43,6 +44,32 @@ export interface AuditLogsActionResult {
   dbTrace: DbTraceEvent[];
 }
 
+export interface EmailRegistrationInput {
+  role: UserRole;
+  fullName: string;
+  email: string;
+  password: string;
+  // Student fields
+  enrollmentNo?: string;
+  department?: string;
+  semester?: number;
+  cgpa?: number;
+  activeBacklogs?: number;
+  // Recruiter fields
+  companyName?: string;
+  industry?: string;
+  location?: string;
+  website?: string;
+  // Admin / Shared fields
+  designation?: string;
+  officeOrDepartment?: string;
+  phone?: string;
+  headline?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  portfolioUrl?: string;
+}
+
 async function persistSessionCookie(session: SkillGateSession): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, JSON.stringify(session), {
@@ -51,6 +78,313 @@ async function persistSessionCookie(session: SkillGateSession): Promise<void> {
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });
+}
+
+/**
+ * Creates a real custom email + password account in Supabase Auth (`auth.users`)
+ * for Student, Recruiter, or Admin, syncs PostgreSQL tables + profile links,
+ * and signs the user in immediately.
+ */
+export async function registerWithEmailPasswordAction(
+  input: EmailRegistrationInput
+): Promise<AuthActionResult> {
+  const dbTrace: DbTraceEvent[] = [];
+
+  try {
+    const role: UserRole =
+      input.role === "recruiter" || input.role === "admin"
+        ? input.role
+        : "student";
+    const fullName = input.fullName.trim();
+    const email = input.email.trim().toLowerCase();
+    const password = input.password;
+
+    if (fullName.length < 2) {
+      return {
+        ok: false,
+        session: null,
+        error: "Full name must be at least 2 characters.",
+        dbTrace,
+      };
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return {
+        ok: false,
+        session: null,
+        error: "Please enter a valid email address.",
+        dbTrace,
+      };
+    }
+    if (!password || password.length < 6) {
+      return {
+        ok: false,
+        session: null,
+        error: "Password must be at least 6 characters.",
+        dbTrace,
+      };
+    }
+
+    const githubUrl = normalizeProfileUrl(input.githubUrl, "github");
+    const linkedinUrl = normalizeProfileUrl(input.linkedinUrl, "linkedin");
+    const portfolioUrl = normalizeProfileUrl(input.portfolioUrl);
+    const website = normalizeProfileUrl(input.website);
+
+    // Validate role-specific fields before creating auth user
+    const enrollmentNo = (input.enrollmentNo ?? "").trim().toUpperCase();
+    const department = (input.department ?? "ICT").trim().toUpperCase();
+    const semester = Number(input.semester ?? 6);
+    const cgpa = Number(input.cgpa ?? 8.0);
+    const activeBacklogs = Number(input.activeBacklogs ?? 0);
+
+    if (role === "student") {
+      if (enrollmentNo.length < 3) {
+        return {
+          ok: false,
+          session: null,
+          error: "Enrollment number is required for student registration.",
+          dbTrace,
+        };
+      }
+      if (!department) {
+        return {
+          ok: false,
+          session: null,
+          error: "Department is required.",
+          dbTrace,
+        };
+      }
+      if (!Number.isInteger(semester) || semester < 1 || semester > 8) {
+        return {
+          ok: false,
+          session: null,
+          error: "Semester must be between 1 and 8.",
+          dbTrace,
+        };
+      }
+      if (Number.isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+        return {
+          ok: false,
+          session: null,
+          error: "CGPA must be between 0.00 and 10.00.",
+          dbTrace,
+        };
+      }
+      if (
+        !Number.isInteger(activeBacklogs) ||
+        activeBacklogs < 0 ||
+        activeBacklogs > 20
+      ) {
+        return {
+          ok: false,
+          session: null,
+          error: "Active backlogs must be between 0 and 20.",
+          dbTrace,
+        };
+      }
+    }
+
+    const companyName = (input.companyName ?? "").trim();
+    const industry = (input.industry ?? "").trim();
+    const location = (input.location ?? "").trim();
+
+    if (role === "recruiter") {
+      if (companyName.length < 2) {
+        return {
+          ok: false,
+          session: null,
+          error: "Company name is required for recruiter registration.",
+          dbTrace,
+        };
+      }
+      if (!industry) {
+        return {
+          ok: false,
+          session: null,
+          error: "Industry is required for recruiter registration.",
+          dbTrace,
+        };
+      }
+      if (!location) {
+        return {
+          ok: false,
+          session: null,
+          error: "Location is required for recruiter registration.",
+          dbTrace,
+        };
+      }
+    }
+
+    const admin = createAdminClient();
+    const { data: existingAppUser } = await admin
+      .from("users")
+      .select("user_id")
+      .eq("email", email)
+      .maybeSingle();
+
+    if (existingAppUser) {
+      return {
+        ok: false,
+        session: null,
+        error:
+          "An account with this email already exists. Please sign in or use Forgot Password.",
+        dbTrace,
+      };
+    }
+
+    const { data: createdAuth, error: createErr } =
+      await admin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
+          full_name: fullName,
+          role,
+          github_url: githubUrl || undefined,
+          linkedin_url: linkedinUrl || undefined,
+        },
+      });
+
+    if (createErr || !createdAuth.user) {
+      const rawMsg = createErr?.message ?? "Failed to create account.";
+      const friendly = rawMsg.toLowerCase().includes("already")
+        ? "An account with this email already exists. Please sign in or click Forgot Password."
+        : rawMsg;
+      return {
+        ok: false,
+        session: null,
+        error: friendly,
+        dbTrace,
+      };
+    }
+
+    const userId = createdAuth.user.id;
+    dbTrace.push(
+      createTraceEvent(
+        "AUTH",
+        "supabase.auth.admin",
+        "CREATE_USER",
+        `Created ${role} account in Supabase Auth for ${email}`,
+        `user_id=${userId}`
+      )
+    );
+
+    // Ensure public.users has the exact chosen role (overriding any trigger default)
+    const { error: userUpsertErr } = await admin.from("users").upsert(
+      {
+        user_id: userId,
+        email,
+        password_hash: "supabase_auth",
+        role,
+      },
+      { onConflict: "user_id" }
+    );
+
+    if (userUpsertErr) {
+      return {
+        ok: false,
+        session: null,
+        error: userUpsertErr.message,
+        dbTrace,
+      };
+    }
+
+    if (role === "student") {
+      const { error: stuErr } = await admin.from("students").upsert(
+        {
+          student_id: userId,
+          enrollment_no: enrollmentNo,
+          full_name: fullName,
+          department,
+          semester,
+          cgpa: Number(cgpa.toFixed(2)),
+          active_backlogs: activeBacklogs,
+          is_placed: false,
+          is_cgpa_verified: false,
+        },
+        { onConflict: "student_id" }
+      );
+      if (stuErr) {
+        return { ok: false, session: null, error: stuErr.message, dbTrace };
+      }
+      dbTrace.push(
+        createTraceEvent(
+          "TABLE",
+          "students",
+          "UPSERT",
+          `Stored student profile for ${fullName} (${enrollmentNo})`
+        )
+      );
+    } else {
+      // Remove any trigger-created student stub row for recruiter/admin accounts
+      await admin.from("students").delete().eq("student_id", userId);
+
+      if (role === "recruiter") {
+        const { error: compErr } = await admin.from("companies").upsert(
+          {
+            company_id: userId,
+            company_name: companyName,
+            industry,
+            location,
+            website: website || null,
+          },
+          { onConflict: "company_id" }
+        );
+        if (compErr) {
+          return { ok: false, session: null, error: compErr.message, dbTrace };
+        }
+        dbTrace.push(
+          createTraceEvent(
+            "TABLE",
+            "companies",
+            "UPSERT",
+            `Created recruiter company profile (${companyName})`
+          )
+        );
+      }
+    }
+
+    await saveExtendedProfile(userId, {
+      fullName,
+      designation: (input.designation ?? "").trim() || undefined,
+      officeOrDepartment: (input.officeOrDepartment ?? "").trim() || undefined,
+      phone: (input.phone ?? "").trim() || undefined,
+      headline: (input.headline ?? "").trim() || undefined,
+      githubUrl: githubUrl || undefined,
+      linkedinUrl: linkedinUrl || undefined,
+      portfolioUrl: portfolioUrl || undefined,
+      registeredAt: new Date().toISOString(),
+    });
+
+    // Sign in immediately with SSR cookies
+    const supabase = await createClient();
+    await supabase.auth.signInWithPassword({ email, password });
+
+    const cookieStore = await cookies();
+    cookieStore.delete(SESSION_COOKIE_NAME);
+    cookieStore.delete(PENDING_REG_COOKIE_NAME);
+
+    const profile = await resolveProfileSummary(userId, role, email, fullName);
+    const session: SkillGateSession = {
+      userId,
+      email,
+      role,
+      displayName: profile.displayName,
+      subtitle: profile.subtitle,
+      authMode: "supabase",
+      avatarUrl: profile.avatarUrl,
+    };
+
+    revalidatePath("/", "layout");
+    return { ok: true, session, dbTrace };
+  } catch (err) {
+    return {
+      ok: false,
+      session: null,
+      error:
+        err instanceof Error ? err.message : "Failed to complete registration.",
+      dbTrace,
+    };
+  }
 }
 
 /**
@@ -84,7 +418,8 @@ export async function prepareRegistrationAction(
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return {
         ok: false,
-        error: "Please enter a valid email address or leave it blank to use your Google email.",
+        error:
+          "Please enter a valid email address or leave it blank to use your Google email.",
         dbTrace,
       };
     }
@@ -112,7 +447,11 @@ export async function prepareRegistrationAction(
         dbTrace,
       };
     }
-    if (!Number.isInteger(activeBacklogs) || activeBacklogs < 0 || activeBacklogs > 20) {
+    if (
+      !Number.isInteger(activeBacklogs) ||
+      activeBacklogs < 0 ||
+      activeBacklogs > 20
+    ) {
       return {
         ok: false,
         error: "Active backlogs must be between 0 and 20.",
@@ -167,7 +506,9 @@ export async function prepareRegistrationAction(
     return {
       ok: false,
       error:
-        err instanceof Error ? err.message : "Failed to save registration details.",
+        err instanceof Error
+          ? err.message
+          : "Failed to save registration details.",
       dbTrace,
     };
   }
@@ -273,7 +614,7 @@ export async function signInWithEmailAction(
   passwordInput: string
 ): Promise<AuthActionResult> {
   const email = emailInput.trim().toLowerCase();
-  const password = passwordInput.trim();
+  const password = passwordInput;
   const dbTrace: DbTraceEvent[] = [];
 
   if (!email || !password) {
@@ -319,14 +660,26 @@ export async function signInWithEmailAction(
     }
 
     if (authData.user) {
+      const metaRole = authData.user.user_metadata?.role;
       const role: UserRole =
         dbUser?.role === "student" ||
         dbUser?.role === "recruiter" ||
         dbUser?.role === "admin"
           ? dbUser.role
-          : "student";
+          : metaRole === "recruiter" || metaRole === "admin"
+            ? metaRole
+            : "student";
       const userId = dbUser?.user_id ?? authData.user.id;
-      const profile = await resolveProfileSummary(userId, role, email);
+      const metaFullName =
+        typeof authData.user.user_metadata?.full_name === "string"
+          ? authData.user.user_metadata.full_name
+          : null;
+      const profile = await resolveProfileSummary(
+        userId,
+        role,
+        email,
+        metaFullName
+      );
 
       if (profile.queriedTable !== "users") {
         dbTrace.push(
@@ -339,6 +692,9 @@ export async function signInWithEmailAction(
         );
       }
 
+      const cookieStore = await cookies();
+      cookieStore.delete(SESSION_COOKIE_NAME);
+
       const session: SkillGateSession = {
         userId,
         email,
@@ -349,18 +705,35 @@ export async function signInWithEmailAction(
         avatarUrl: profile.avatarUrl,
       };
 
-      await persistSessionCookie(session);
       dbTrace.push(
         createTraceEvent(
           "AUTH",
           "supabase.auth",
           "SIGN_IN",
-          `Authenticated ${email} via Supabase Auth`
+          `Authenticated ${email} (${role}) via Supabase Auth`
         )
       );
 
       revalidatePath("/", "layout");
       return { ok: true, session, dbTrace };
+    }
+
+    if (dbUser?.password_hash === "google_oauth") {
+      dbTrace.push(
+        createTraceEvent(
+          "AUTH",
+          "users",
+          "OAUTH_ONLY",
+          `Account ${email} uses Google Sign-In without a password`
+        )
+      );
+      return {
+        ok: false,
+        session: null,
+        error:
+          "This email uses Google Sign-In and has no password yet. Click 'Continue with Google' or use 'Forgot Password?' to create one.",
+        dbTrace,
+      };
     }
 
     if (!dbUser || dbUser.password_hash !== password) {
@@ -386,7 +759,11 @@ export async function signInWithEmailAction(
       dbUser.role === "recruiter" || dbUser.role === "admin"
         ? dbUser.role
         : "student";
-    const profile = await resolveProfileSummary(dbUser.user_id, role, dbUser.email);
+    const profile = await resolveProfileSummary(
+      dbUser.user_id,
+      role,
+      dbUser.email
+    );
 
     if (profile.queriedTable !== "users") {
       dbTrace.push(
@@ -424,6 +801,29 @@ export async function signInWithEmailAction(
   } catch (err) {
     const message = err instanceof Error ? err.message : "Sign-in failed.";
     return { ok: false, session: null, error: message, dbTrace };
+  }
+}
+
+/**
+ * Marks password_hash as supabase_auth after a password reset/update if needed.
+ */
+export async function markUserPasswordManagedAction(): Promise<void> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const admin = createAdminClient();
+    await admin
+      .from("users")
+      .update({ password_hash: "supabase_auth" })
+      .eq("user_id", user.id);
+
+    revalidatePath("/", "layout");
+  } catch {
+    // Non-fatal
   }
 }
 

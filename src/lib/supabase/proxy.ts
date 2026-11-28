@@ -4,12 +4,13 @@ import type { Database } from "@/types/database";
 
 /**
  * Refreshes Supabase SSR auth cookies on incoming requests when configured.
- * Also forwards OAuth callbacks that land on `/` (`/?code=...`) to `/auth/callback`.
+ * Also forwards OAuth / recovery callbacks that land on `/` (`/?code=...` or `/?token_hash=...`) to `/auth/callback`.
  */
 export async function updateSession(request: NextRequest) {
   if (
     request.nextUrl.pathname === "/" &&
     (request.nextUrl.searchParams.has("code") ||
+      request.nextUrl.searchParams.has("token_hash") ||
       request.nextUrl.searchParams.has("error") ||
       request.nextUrl.searchParams.has("error_description"))
   ) {

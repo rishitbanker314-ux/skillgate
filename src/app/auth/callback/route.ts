@@ -1,3 +1,4 @@
+import type { EmailOtpType } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 import {
@@ -42,6 +43,8 @@ function parsePendingReg(raw: string | undefined): PendingRegistrationData | nul
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
+  const tokenHash = url.searchParams.get("token_hash");
+  const otpType = url.searchParams.get("type") as EmailOtpType | null;
   const oauthError =
     url.searchParams.get("error_description") || url.searchParams.get("error");
   const requestedNext = url.searchParams.get("next");
@@ -55,10 +58,10 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  if (!code) {
+  if (!code && !(tokenHash && otpType)) {
     return NextResponse.redirect(
       new URL(
-        "/?auth_error=Missing+OAuth+authorization+code.#auth-switcher",
+        "/?auth_error=Missing+authentication+verification+code.#auth-switcher",
         url.origin
       )
     );
@@ -66,17 +69,36 @@ export async function GET(request: NextRequest) {
 
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+    const authResult = code
+      ? await supabase.auth.exchangeCodeForSession(code)
+      : await supabase.auth.verifyOtp({
+          token_hash: tokenHash!,
+          type: otpType!,
+        });
 
-    if (error || !data.user) {
+    if (authResult.error || !authResult.data.user) {
       const msg =
-        error?.message ?? "Failed to exchange OAuth code for session.";
-      return NextResponse.redirect(
-        new URL(`/?auth_error=${encodeURIComponent(msg)}#auth-switcher`, url.origin)
-      );
+        authResult.error?.message ??
+        "Failed to verify authentication link or code.";
+      const fallbackPath =
+        otpType === "recovery" || requestedNext === "/auth/reset-password"
+          ? `/auth/reset-password?error=${encodeURIComponent(msg)}`
+          : `/?auth_error=${encodeURIComponent(msg)}#auth-switcher`;
+      return NextResponse.redirect(new URL(fallbackPath, url.origin));
     }
 
-    const authUser = data.user;
+    const authUser = authResult.data.user;
+    const isRecovery =
+      otpType === "recovery" || requestedNext === "/auth/reset-password";
+
+    if (isRecovery) {
+      const response = NextResponse.redirect(
+        new URL("/auth/reset-password", url.origin)
+      );
+      response.cookies.delete(SESSION_COOKIE_NAME);
+      return response;
+    }
+
     const email = (authUser.email ?? `${authUser.id}@skillgate.local`)
       .trim()
       .toLowerCase();
@@ -200,13 +222,12 @@ export async function GET(request: NextRequest) {
         : "/profile";
 
     const response = NextResponse.redirect(new URL(destination, url.origin));
-    // Clear demo switcher cookie and staged registration cookie
     response.cookies.delete(SESSION_COOKIE_NAME);
     response.cookies.delete(PENDING_REG_COOKIE_NAME);
     return response;
   } catch (err) {
     const msg =
-      err instanceof Error ? err.message : "Failed to complete Google sign-in.";
+      err instanceof Error ? err.message : "Failed to complete authentication.";
     return NextResponse.redirect(
       new URL(`/?auth_error=${encodeURIComponent(msg)}#auth-switcher`, url.origin)
     );
