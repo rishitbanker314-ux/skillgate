@@ -10,6 +10,7 @@ import {
   Mic,
   PhoneCall,
 } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 import { SqlInspectorHydrator } from "@/components/inspector/SqlInspectorHydrator";
 import type { OverviewDashboardData } from "@/lib/overview/data";
 
@@ -85,15 +86,73 @@ export function OverviewDashboard({ data }: { data: OverviewDashboardData }) {
       />
 
       {/* Editorial Hero Heading */}
-      <header className="space-y-1.5">
-        <p className="text-sm font-medium text-[#756b60]">{data.greeting}</p>
-        <h1 className="font-serif text-3xl font-medium tracking-tight text-[#2c241f] sm:text-[42px] sm:leading-[1.12]">
-          Build skills. Find momentum.
-        </h1>
-        <p className="text-sm text-[#756b60]">
-          Practice. Apply. Get hired — backed live by PostgreSQL Views, Triggers
-          &amp; RPCs.
-        </p>
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <p className="text-sm font-medium text-[#756b60]">{data.greeting}</p>
+          <h1 className="font-serif text-3xl font-medium tracking-tight text-[#2c241f] sm:text-[42px] sm:leading-[1.12]">
+            Build skills. Find momentum.
+          </h1>
+          <p className="text-sm text-[#756b60]">
+            Practice. Apply. Get hired — backed live by PostgreSQL Views, Triggers
+            &amp; RPCs.
+          </p>
+        </div>
+
+        {data.session && (
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] px-4 py-2.5 shadow-2xs">
+            {data.session.avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={data.session.avatarUrl}
+                alt={data.session.displayName}
+                referrerPolicy="no-referrer"
+                className="h-9 w-9 rounded-full border border-[#ded3c2] object-cover"
+              />
+            ) : (
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#dce5eb] font-serif text-sm font-semibold text-[#455b6c]">
+                {data.session.displayName.trim().charAt(0).toUpperCase() || "S"}
+              </span>
+            )}
+            <div className="min-w-0">
+              <p className="truncate text-xs font-semibold text-[#2c241f]">
+                {data.session.displayName}
+              </p>
+              <p className="truncate text-[11px] text-[#756b60]">
+                {data.session.email}
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5 pl-1">
+              {data.extendedProfile?.githubUrl && (
+                <a
+                  href={data.extendedProfile.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub profile"
+                  className="rounded-lg border border-[#ded3c2] bg-[#f7f1e8] p-1.5 text-[#2c241f] hover:border-[#b9572d]"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {data.extendedProfile?.linkedinUrl && (
+                <a
+                  href={data.extendedProfile.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="rounded-lg border border-[#c1d0db] bg-[#dce5eb]/60 p-1.5 text-[#455b6c] hover:bg-[#dce5eb]"
+                >
+                  <LinkedInIcon className="h-3.5 w-3.5" />
+                </a>
+              )}
+              <Link
+                href="/profile"
+                className="rounded-lg bg-[#eee6d7] px-2.5 py-1.5 text-[11px] font-semibold text-[#2c241f] transition hover:bg-[#e9dcc8]"
+              >
+                Profile
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Top 3 KPI Summary Cards */}

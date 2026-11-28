@@ -4,8 +4,20 @@ import type { Database } from "@/types/database";
 
 /**
  * Refreshes Supabase SSR auth cookies on incoming requests when configured.
+ * Also forwards OAuth callbacks that land on `/` (`/?code=...`) to `/auth/callback`.
  */
 export async function updateSession(request: NextRequest) {
+  if (
+    request.nextUrl.pathname === "/" &&
+    (request.nextUrl.searchParams.has("code") ||
+      request.nextUrl.searchParams.has("error") ||
+      request.nextUrl.searchParams.has("error_description"))
+  ) {
+    const callbackUrl = request.nextUrl.clone();
+    callbackUrl.pathname = "/auth/callback";
+    return NextResponse.redirect(callbackUrl);
+  }
+
   let supabaseResponse = NextResponse.next({
     request,
   });

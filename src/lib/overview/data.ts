@@ -1,7 +1,8 @@
 import { getActiveSession } from "@/lib/auth/session";
 import { createTraceEvent } from "@/lib/inspector/trace";
+import { getExtendedProfile } from "@/lib/profile/store";
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { SkillGateSession } from "@/types/auth";
+import type { ExtendedProfileData, SkillGateSession } from "@/types/auth";
 import type { AuditLogRow } from "@/types/database";
 import type { DbTraceEvent } from "@/types/inspector";
 
@@ -17,6 +18,7 @@ export interface OverviewSpotlightRound {
 
 export interface OverviewDashboardData {
   session: SkillGateSession | null;
+  extendedProfile: ExtendedProfileData | null;
   greeting: string;
   skillsDone: number;
   skillsTotal: number;
@@ -61,6 +63,7 @@ export async function loadOverviewDashboardData(): Promise<OverviewDashboardData
     studentSkillsRes,
     feedRes,
     auditRes,
+    extendedProfile,
   ] = await Promise.all([
     admin.from("skills").select("skill_id", { count: "exact", head: true }),
     admin
@@ -112,6 +115,7 @@ export async function loadOverviewDashboardData(): Promise<OverviewDashboardData
       .select("*")
       .order("changed_at", { ascending: false })
       .limit(4),
+    session ? getExtendedProfile(session.userId) : Promise.resolve(null),
   ]);
 
   const masterSkillsCount = masterSkillsRes.count ?? 0;
@@ -281,6 +285,7 @@ export async function loadOverviewDashboardData(): Promise<OverviewDashboardData
 
   return {
     session,
+    extendedProfile,
     greeting,
     skillsDone,
     skillsTotal,

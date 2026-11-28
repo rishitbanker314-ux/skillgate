@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import {
   BadgeCheck,
+  ExternalLink,
+  Globe,
   Loader2,
   Plus,
   Save,
@@ -16,18 +19,26 @@ import {
   updateStudentProfileAction,
   upsertStudentSkillAction,
 } from "@/app/actions/student";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 import { useSqlInspector } from "@/components/inspector/SqlInspectorProvider";
 import type { StudentSkillWithMeta } from "@/lib/student/data";
+import type { ExtendedProfileData } from "@/types/auth";
 import type { SkillRow, StudentRow } from "@/types/database";
 
 const DEPARTMENTS = ["ICT", "CE", "IT", "CS", "EC"];
 
 export function ProfileSkillsCard({
   student,
+  email = null,
+  avatarUrl = null,
+  extendedProfile = null,
   studentSkills,
   masterSkills,
 }: {
   student: StudentRow;
+  email?: string | null;
+  avatarUrl?: string | null;
+  extendedProfile?: ExtendedProfileData | null;
   studentSkills: StudentSkillWithMeta[];
   masterSkills: SkillRow[];
 }) {
@@ -170,17 +181,30 @@ export function ProfileSkillsCard({
     <section className="space-y-6">
       <div className="rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-5 shadow-2xs">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dce5eb] text-[#455b6c]">
-              <User className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 className="font-serif text-lg font-medium text-[#2c241f]">
+          <div className="flex min-w-0 items-center gap-3">
+            {avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={avatarUrl}
+                alt={student.full_name}
+                referrerPolicy="no-referrer"
+                className="h-10 w-10 shrink-0 rounded-full border border-[#ded3c2] object-cover"
+              />
+            ) : (
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#dce5eb] text-[#455b6c]">
+                <User className="h-5 w-5" />
+              </span>
+            )}
+            <div className="min-w-0">
+              <h2 className="truncate font-serif text-lg font-medium text-[#2c241f]">
                 {student.full_name}
               </h2>
-              <p className="font-mono text-xs text-[#756b60]">
+              <p className="truncate font-mono text-xs text-[#756b60]">
                 {student.enrollment_no}
               </p>
+              {email && (
+                <p className="truncate text-[11px] text-[#756b60]">{email}</p>
+              )}
             </div>
           </div>
 
@@ -215,7 +239,53 @@ export function ProfileSkillsCard({
           </div>
         </div>
 
-        <form onSubmit={handleSaveProfile} className="mt-5 space-y-3.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ded3c2]/70 pt-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {extendedProfile?.githubUrl && (
+              <a
+                href={extendedProfile.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#ded3c2] bg-[#f7f1e8] px-2 py-1 text-[11px] font-medium text-[#2c241f] hover:border-[#b9572d]"
+              >
+                <GitHubIcon className="h-3 w-3" />
+                <span>GitHub</span>
+                <ExternalLink className="h-2.5 w-2.5 text-[#756b60]" />
+              </a>
+            )}
+            {extendedProfile?.linkedinUrl && (
+              <a
+                href={extendedProfile.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#c1d0db] bg-[#dce5eb]/60 px-2 py-1 text-[11px] font-medium text-[#455b6c] hover:bg-[#dce5eb]"
+              >
+                <LinkedInIcon className="h-3 w-3" />
+                <span>LinkedIn</span>
+                <ExternalLink className="h-2.5 w-2.5" />
+              </a>
+            )}
+            {extendedProfile?.portfolioUrl && (
+              <a
+                href={extendedProfile.portfolioUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#ded3c2] bg-[#f7f1e8] px-2 py-1 text-[11px] font-medium text-[#737843]"
+              >
+                <Globe className="h-3 w-3" />
+                <span>Portfolio</span>
+              </a>
+            )}
+          </div>
+          <Link
+            href="/profile"
+            className="text-[11px] font-semibold text-[#b9572d] underline underline-offset-2 hover:text-[#93401f]"
+          >
+            Edit Full Profile &amp; Links →
+          </Link>
+        </div>
+
+        <form onSubmit={handleSaveProfile} className="mt-4 space-y-3.5">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label

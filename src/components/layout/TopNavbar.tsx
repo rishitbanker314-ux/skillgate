@@ -15,6 +15,7 @@ import {
   Search,
   Settings,
   ShieldCheck,
+  User,
   X,
 } from "lucide-react";
 import { signOutAction, switchDemoRoleAction } from "@/app/actions/auth";
@@ -30,6 +31,7 @@ const NAV_LINKS = [
   { href: "/student/practice", label: "Mock Practice", icon: Mic },
   { href: "/recruiter", label: "Recruiter Portal", icon: Briefcase },
   { href: "/admin", label: "Admin Portal", icon: ShieldCheck },
+  { href: "/profile", label: "Profile", icon: User },
 ] as const;
 
 const ROLE_LABELS: Record<UserRole, string> = {
@@ -143,7 +145,7 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: `${window.location.origin}/auth/callback?next=/profile`,
           queryParams: { prompt: "select_account" },
         },
       });
@@ -172,11 +174,8 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
   );
 
   const initials = session
-    ? session.role === "student"
-      ? "S"
-      : session.role === "recruiter"
-        ? "R"
-        : "A"
+    ? session.displayName.trim().charAt(0).toUpperCase() ||
+      ROLE_LABELS[session.role].charAt(0)
     : "?";
 
   return (
@@ -378,12 +377,27 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
                 onClick={() => setRoleMenuOpen((prev) => !prev)}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#ded3c2] bg-[#fbf8f2] py-1 pr-3 pl-1.5 text-xs font-medium text-[#2c241f] shadow-2xs transition hover:bg-[#eee6d7] disabled:opacity-50"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e9dcc8] font-semibold text-[#2c241f]">
-                  {initials}
+                {session?.avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={session.avatarUrl}
+                    alt={session.displayName}
+                    referrerPolicy="no-referrer"
+                    className="h-7 w-7 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e9dcc8] font-semibold text-[#2c241f]">
+                    {initials}
+                  </span>
+                )}
+                <span className="max-w-[140px] truncate">
+                  {session ? session.displayName : "Sign In"}
                 </span>
-                <span className="max-w-[110px] truncate">
-                  {session ? ROLE_LABELS[session.role] : "Sign In"}
-                </span>
+                {session && (
+                  <span className="hidden rounded-full bg-[#eee6d7] px-1.5 py-0.5 text-[10px] text-[#756b60] md:inline">
+                    {ROLE_LABELS[session.role]}
+                  </span>
+                )}
                 <ChevronDown className="h-3.5 w-3.5 text-[#756b60]" />
               </button>
 
@@ -400,7 +414,7 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
               )}
 
               {roleMenuOpen && (
-                <div className="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-2 shadow-lg">
+                <div className="absolute top-full right-0 z-50 mt-2 w-68 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-2 shadow-lg">
                   {session && (
                     <div className="mb-1.5 border-b border-[#ded3c2] px-3 py-2">
                       <p className="truncate text-xs font-semibold text-[#2c241f]">
@@ -409,6 +423,14 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
                       <p className="truncate text-[11px] text-[#756b60]">
                         {session.email}
                       </p>
+                      <Link
+                        href="/profile"
+                        onClick={() => setRoleMenuOpen(false)}
+                        className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#b9572d] underline underline-offset-2"
+                      >
+                        <User className="h-3 w-3" />
+                        <span>View Profile &amp; Links</span>
+                      </Link>
                     </div>
                   )}
 

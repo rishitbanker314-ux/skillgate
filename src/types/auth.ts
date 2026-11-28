@@ -9,6 +9,38 @@ export interface SkillGateSession {
   displayName: string;
   subtitle: string;
   authMode: AuthMode;
+  avatarUrl?: string | null;
+}
+
+export interface ExtendedProfileData {
+  fullName?: string;
+  avatarUrl?: string | null;
+  headline?: string;
+  bio?: string;
+  phone?: string;
+  designation?: string;
+  officeOrDepartment?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  portfolioUrl?: string;
+  registeredAt?: string;
+  updatedAt?: string;
+}
+
+export interface PendingRegistrationData {
+  fullName: string;
+  email?: string;
+  enrollmentNo: string;
+  department: string;
+  semester: number;
+  cgpa: number;
+  activeBacklogs: number;
+  phone?: string;
+  headline?: string;
+  bio?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  portfolioUrl?: string;
 }
 
 export interface DemoPersonaConfig {

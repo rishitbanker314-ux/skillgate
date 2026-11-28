@@ -1,10 +1,12 @@
 import { cookies } from "next/headers";
+import { getExtendedProfile } from "@/lib/profile/store";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { UserRole } from "@/types/database";
 import { DEMO_PERSONAS, type SkillGateSession } from "@/types/auth";
 
 export const SESSION_COOKIE_NAME = "skillgate_session";
+export const PENDING_REG_COOKIE_NAME = "skillgate_pending_reg";
 
 function isValidRole(value: unknown): value is UserRole {
   return value === "student" || value === "recruiter" || value === "admin";
@@ -33,6 +35,7 @@ function parseSessionCookie(raw: string | undefined): SkillGateSession | null {
           parsed.authMode === "email" || parsed.authMode === "supabase"
             ? parsed.authMode
             : "demo",
+        avatarUrl: typeof parsed.avatarUrl === "string" ? parsed.avatarUrl : null,
       };
     }
   } catch {
@@ -42,14 +45,21 @@ function parseSessionCookie(raw: string | undefined): SkillGateSession | null {
 }
 
 /**
- * Resolves display metadata for a user_id + role from students or companies.
+ * Resolves display metadata for a user_id + role from students, companies, or extended profile.
  */
 export async function resolveProfileSummary(
   userId: string,
   role: UserRole,
-  fallbackEmail: string
-): Promise<{ displayName: string; subtitle: string; queriedTable: string }> {
+  fallbackEmail: string,
+  fallbackFullName?: string | null
+): Promise<{
+  displayName: string;
+  subtitle: string;
+  queriedTable: string;
+  avatarUrl: string | null;
+}> {
   const admin = createAdminClient();
+  const extended = await getExtendedProfile(userId);
 
   if (role === "student") {
     const { data } = await admin
@@ -60,9 +70,10 @@ export async function resolveProfileSummary(
 
     if (data) {
       return {
-        displayName: data.full_name,
+        displayName: data.full_name || fallbackFullName || fallbackEmail.split("@")[0],
         subtitle: `${data.department} • Sem ${data.semester} • CGPA ${data.cgpa}`,
         queriedTable: "students",
+        avatarUrl: extended?.avatarUrl ?? null,
       };
     }
   }
@@ -76,21 +87,28 @@ export async function resolveProfileSummary(
 
     if (data) {
       return {
-        displayName: data.company_name,
-        subtitle: `${data.industry} • ${data.location}`,
+        displayName: extended?.fullName?.trim() || data.company_name,
+        subtitle: `${data.company_name} • ${data.industry} • ${data.location}`,
         queriedTable: "companies",
+        avatarUrl: extended?.avatarUrl ?? null,
       };
     }
   }
 
   return {
     displayName:
-      role === "admin" ? "Placement Admin" : fallbackEmail.split("@")[0] || fallbackEmail,
+      extended?.fullName?.trim() ||
+      fallbackFullName?.trim() ||
+      (role === "admin"
+        ? "Placement Admin"
+        : fallbackEmail.split("@")[0] || fallbackEmail),
     subtitle:
-      role === "admin"
+      extended?.headline?.trim() ||
+      (role === "admin"
         ? "Campus Verification & Audit Oversight"
-        : fallbackEmail,
+        : fallbackEmail),
     queriedTable: "users",
+    avatarUrl: extended?.avatarUrl ?? null,
   };
 }
 
@@ -112,6 +130,19 @@ export async function getActiveSession(): Promise<SkillGateSession | null> {
 
     if (user) {
       const email = user.email ?? `${user.id}@skillgate.local`;
+      const metaFullName =
+        (typeof user.user_metadata?.full_name === "string" &&
+          user.user_metadata.full_name.trim()) ||
+        (typeof user.user_metadata?.name === "string" &&
+          user.user_metadata.name.trim()) ||
+        null;
+      const metaAvatar =
+        (typeof user.user_metadata?.avatar_url === "string" &&
+          user.user_metadata.avatar_url.trim()) ||
+        (typeof user.user_metadata?.picture === "string" &&
+          user.user_metadata.picture.trim()) ||
+        null;
+
       const admin = createAdminClient();
       const { data: appUser } = await admin
         .from("users")
@@ -121,7 +152,12 @@ export async function getActiveSession(): Promise<SkillGateSession | null> {
 
       const role: UserRole =
         appUser && isValidRole(appUser.role) ? appUser.role : "student";
-      const profile = await resolveProfileSummary(user.id, role, email);
+      const profile = await resolveProfileSummary(
+        user.id,
+        role,
+        email,
+        metaFullName
+      );
 
       return {
         userId: user.id,
@@ -130,6 +166,7 @@ export async function getActiveSession(): Promise<SkillGateSession | null> {
         displayName: profile.displayName,
         subtitle: profile.subtitle,
         authMode: "supabase",
+        avatarUrl: profile.avatarUrl ?? metaAvatar,
       };
     }
   } catch {
@@ -142,7 +179,19 @@ export async function getActiveSession(): Promise<SkillGateSession | null> {
   );
 
   if (cookieSession) {
-    return cookieSession;
+    // Refresh displayName/avatar in case user edited their profile
+    const refreshed = await resolveProfileSummary(
+      cookieSession.userId,
+      cookieSession.role,
+      cookieSession.email,
+      cookieSession.displayName
+    );
+    return {
+      ...cookieSession,
+      displayName: refreshed.displayName,
+      subtitle: refreshed.subtitle,
+      avatarUrl: refreshed.avatarUrl ?? cookieSession.avatarUrl ?? null,
+    };
   }
 
   return null;

@@ -3,19 +3,35 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import {
+  PENDING_REG_COOKIE_NAME,
   resolveProfileSummary,
   SESSION_COOKIE_NAME,
 } from "@/lib/auth/session";
 import { createTraceEvent } from "@/lib/inspector/trace";
+import {
+  normalizeProfileUrl,
+  savePendingRegistrationDraft,
+} from "@/lib/profile/store";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import { DEMO_PERSONAS, type SkillGateSession } from "@/types/auth";
+import {
+  DEMO_PERSONAS,
+  type PendingRegistrationData,
+  type SkillGateSession,
+} from "@/types/auth";
 import type { AuditLogRow, UserRole } from "@/types/database";
 import type { DbTraceEvent } from "@/types/inspector";
 
 export interface AuthActionResult {
   ok: boolean;
   session: SkillGateSession | null;
+  error?: string;
+  dbTrace: DbTraceEvent[];
+}
+
+export interface RegistrationActionResult {
+  ok: boolean;
+  registration?: PendingRegistrationData;
   error?: string;
   dbTrace: DbTraceEvent[];
 }
@@ -35,6 +51,131 @@ async function persistSessionCookie(session: SkillGateSession): Promise<void> {
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });
+}
+
+/**
+ * Validates and stages full student registration fields + profile links before
+ * redirecting to Google OAuth sign-in.
+ */
+export async function prepareRegistrationAction(
+  input: PendingRegistrationData
+): Promise<RegistrationActionResult> {
+  const dbTrace: DbTraceEvent[] = [];
+
+  try {
+    const fullName = input.fullName.trim();
+    const email = (input.email ?? "").trim().toLowerCase();
+    const enrollmentNo = input.enrollmentNo.trim().toUpperCase();
+    const department = input.department.trim().toUpperCase();
+    const semester = Number(input.semester);
+    const cgpa = Number(input.cgpa);
+    const activeBacklogs = Number(input.activeBacklogs ?? 0);
+    const phone = (input.phone ?? "").trim();
+    const headline = (input.headline ?? "").trim();
+    const bio = (input.bio ?? "").trim();
+
+    if (fullName.length < 2) {
+      return {
+        ok: false,
+        error: "Full name must be at least 2 characters.",
+        dbTrace,
+      };
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return {
+        ok: false,
+        error: "Please enter a valid email address or leave it blank to use your Google email.",
+        dbTrace,
+      };
+    }
+    if (enrollmentNo.length < 3) {
+      return {
+        ok: false,
+        error: "Enrollment number is required (e.g. 240170132015).",
+        dbTrace,
+      };
+    }
+    if (!department) {
+      return { ok: false, error: "Department is required.", dbTrace };
+    }
+    if (!Number.isInteger(semester) || semester < 1 || semester > 8) {
+      return {
+        ok: false,
+        error: "Semester must be an integer between 1 and 8.",
+        dbTrace,
+      };
+    }
+    if (Number.isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+      return {
+        ok: false,
+        error: "CGPA must be between 0.00 and 10.00.",
+        dbTrace,
+      };
+    }
+    if (!Number.isInteger(activeBacklogs) || activeBacklogs < 0 || activeBacklogs > 20) {
+      return {
+        ok: false,
+        error: "Active backlogs must be between 0 and 20.",
+        dbTrace,
+      };
+    }
+
+    const githubUrl = normalizeProfileUrl(input.githubUrl, "github");
+    const linkedinUrl = normalizeProfileUrl(input.linkedinUrl, "linkedin");
+    const portfolioUrl = normalizeProfileUrl(input.portfolioUrl);
+
+    const staged: PendingRegistrationData = {
+      fullName,
+      email: email || undefined,
+      enrollmentNo,
+      department,
+      semester,
+      cgpa: Number(cgpa.toFixed(2)),
+      activeBacklogs,
+      phone: phone || undefined,
+      headline: headline || undefined,
+      bio: bio || undefined,
+      githubUrl: githubUrl || undefined,
+      linkedinUrl: linkedinUrl || undefined,
+      portfolioUrl: portfolioUrl || undefined,
+    };
+
+    const cookieStore = await cookies();
+    cookieStore.set(PENDING_REG_COOKIE_NAME, JSON.stringify(staged), {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 30,
+    });
+
+    if (email) {
+      await savePendingRegistrationDraft(email, staged);
+    }
+
+    dbTrace.push(
+      createTraceEvent(
+        "AUTH",
+        PENDING_REG_COOKIE_NAME,
+        "STAGE_REGISTRATION",
+        `Staged student registration for ${fullName} (${enrollmentNo}, ${department})`,
+        githubUrl || linkedinUrl ? "links_attached=true" : undefined
+      )
+    );
+
+    return { ok: true, registration: staged, dbTrace };
+  } catch (err) {
+    return {
+      ok: false,
+      error:
+        err instanceof Error ? err.message : "Failed to save registration details.",
+      dbTrace,
+    };
+  }
+}
+
+export async function clearPendingRegistrationAction(): Promise<void> {
+  const cookieStore = await cookies();
+  cookieStore.delete(PENDING_REG_COOKIE_NAME);
 }
 
 /**
@@ -101,6 +242,7 @@ export async function switchDemoRoleAction(
       displayName: profile.displayName,
       subtitle: profile.subtitle,
       authMode: "demo",
+      avatarUrl: profile.avatarUrl,
     };
 
     await persistSessionCookie(session);
@@ -113,7 +255,7 @@ export async function switchDemoRoleAction(
       )
     );
 
-    revalidatePath("/");
+    revalidatePath("/", "layout");
     return { ok: true, session, dbTrace };
   } catch (err) {
     const message =
@@ -204,6 +346,7 @@ export async function signInWithEmailAction(
         displayName: profile.displayName,
         subtitle: profile.subtitle,
         authMode: "supabase",
+        avatarUrl: profile.avatarUrl,
       };
 
       await persistSessionCookie(session);
@@ -216,7 +359,7 @@ export async function signInWithEmailAction(
         )
       );
 
-      revalidatePath("/");
+      revalidatePath("/", "layout");
       return { ok: true, session, dbTrace };
     }
 
@@ -263,6 +406,7 @@ export async function signInWithEmailAction(
       displayName: profile.displayName,
       subtitle: profile.subtitle,
       authMode: "email",
+      avatarUrl: profile.avatarUrl,
     };
 
     await persistSessionCookie(session);
@@ -275,7 +419,7 @@ export async function signInWithEmailAction(
       )
     );
 
-    revalidatePath("/");
+    revalidatePath("/", "layout");
     return { ok: true, session, dbTrace };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Sign-in failed.";
@@ -292,6 +436,7 @@ export async function signOutAction(): Promise<AuthActionResult> {
   try {
     const cookieStore = await cookies();
     cookieStore.delete(SESSION_COOKIE_NAME);
+    cookieStore.delete(PENDING_REG_COOKIE_NAME);
 
     const supabase = await createClient();
     await supabase.auth.signOut();
@@ -305,7 +450,7 @@ export async function signOutAction(): Promise<AuthActionResult> {
       )
     );
 
-    revalidatePath("/");
+    revalidatePath("/", "layout");
     return { ok: true, session: null, dbTrace };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Sign-out failed.";

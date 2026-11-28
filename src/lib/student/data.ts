@@ -1,7 +1,8 @@
 import { getActiveSession } from "@/lib/auth/session";
 import { createTraceEvent } from "@/lib/inspector/trace";
+import { getExtendedProfile } from "@/lib/profile/store";
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { SkillGateSession } from "@/types/auth";
+import type { ExtendedProfileData, SkillGateSession } from "@/types/auth";
 import type {
   ApplicationRow,
   AssessmentAttemptRow,
@@ -43,6 +44,7 @@ export interface StudentApplicationDetail extends ApplicationRow {
 export interface StudentPortalData {
   session: SkillGateSession | null;
   student: StudentRow | null;
+  extendedProfile: ExtendedProfileData | null;
   masterSkills: SkillRow[];
   studentSkills: StudentSkillWithMeta[];
   certifications: StudentCertificationWithMeta[];
@@ -60,6 +62,7 @@ export async function loadStudentPortalData(): Promise<StudentPortalData> {
     return {
       session,
       student: null,
+      extendedProfile: null,
       masterSkills: [],
       studentSkills: [],
       certifications: [],
@@ -81,6 +84,7 @@ export async function loadStudentPortalData(): Promise<StudentPortalData> {
     scansRes,
     feedRes,
     applicationsRes,
+    extendedProfile,
   ] = await Promise.all([
     admin.from("students").select("*").eq("student_id", studentId).maybeSingle(),
     admin.from("skills").select("*").order("skill_id", { ascending: true }),
@@ -110,6 +114,7 @@ export async function loadStudentPortalData(): Promise<StudentPortalData> {
       )
       .eq("student_id", studentId)
       .order("applied_at", { ascending: false }),
+    getExtendedProfile(studentId),
   ]);
 
   const student = studentRes.data ?? null;
@@ -217,6 +222,7 @@ export async function loadStudentPortalData(): Promise<StudentPortalData> {
   return {
     session,
     student,
+    extendedProfile,
     masterSkills,
     studentSkills,
     certifications,

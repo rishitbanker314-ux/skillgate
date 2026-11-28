@@ -81,6 +81,9 @@ export function StudentPortalClient({ data }: { data: StudentPortalData }) {
         <div className="lg:col-span-4">
           <ProfileSkillsCard
             student={data.student}
+            email={data.session?.email ?? null}
+            avatarUrl={data.session?.avatarUrl ?? null}
+            extendedProfile={data.extendedProfile}
             studentSkills={data.studentSkills}
             masterSkills={data.masterSkills}
           />
