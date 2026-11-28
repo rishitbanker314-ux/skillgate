@@ -95,10 +95,47 @@ export async function resolveProfileSummary(
 }
 
 /**
- * Reads the active SkillGate session from cookie state or Supabase Auth.
+ * Reads the active SkillGate session:
+ * 1. If a real Supabase Auth user is signed in (`supabase.auth.getUser()`),
+ *    resolves using their `user.id` (synced into public.users & public.students
+ *    by the `on_auth_user_created` trigger).
+ * 2. Otherwise falls back cleanly to the cookie-based Demo Role Switcher.
+ *
  * Must be called inside a dynamic context (e.g., behind <Suspense> with cacheComponents).
  */
 export async function getActiveSession(): Promise<SkillGateSession | null> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (user) {
+      const email = user.email ?? `${user.id}@skillgate.local`;
+      const admin = createAdminClient();
+      const { data: appUser } = await admin
+        .from("users")
+        .select("user_id, email, role")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      const role: UserRole =
+        appUser && isValidRole(appUser.role) ? appUser.role : "student";
+      const profile = await resolveProfileSummary(user.id, role, email);
+
+      return {
+        userId: user.id,
+        email,
+        role,
+        displayName: profile.displayName,
+        subtitle: profile.subtitle,
+        authMode: "supabase",
+      };
+    }
+  } catch {
+    // Ignore Supabase client errors and fall back to demo cookie session
+  }
+
   const cookieStore = await cookies();
   const cookieSession = parseSessionCookie(
     cookieStore.get(SESSION_COOKIE_NAME)?.value
@@ -108,37 +145,5 @@ export async function getActiveSession(): Promise<SkillGateSession | null> {
     return cookieSession;
   }
 
-  try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user?.email) {
-      return null;
-    }
-
-    const admin = createAdminClient();
-    const { data: appUser } = await admin
-      .from("users")
-      .select("user_id, email, role")
-      .eq("email", user.email)
-      .maybeSingle();
-
-    const role: UserRole =
-      appUser && isValidRole(appUser.role) ? appUser.role : "student";
-    const resolvedId = appUser?.user_id ?? user.id;
-    const profile = await resolveProfileSummary(resolvedId, role, user.email);
-
-    return {
-      userId: resolvedId,
-      email: user.email,
-      role,
-      displayName: profile.displayName,
-      subtitle: profile.subtitle,
-      authMode: "supabase",
-    };
-  } catch {
-    return null;
-  }
+  return null;
 }

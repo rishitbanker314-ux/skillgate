@@ -1,5 +1,5 @@
 import { DemoRoleSwitcher } from "@/components/auth/DemoRoleSwitcher";
-import { EmailLoginForm } from "@/components/auth/EmailLoginForm";
+import { GoogleSignInCard } from "@/components/auth/GoogleSignInCard";
 import { getActiveSession } from "@/lib/auth/session";
 
 export function LandingAuthFallback() {
@@ -11,7 +11,11 @@ export function LandingAuthFallback() {
   );
 }
 
-export async function LandingAuthSection() {
+export async function LandingAuthSection({
+  authError,
+}: {
+  authError?: string | null;
+}) {
   const session = await getActiveSession();
 
   return (
@@ -41,7 +45,7 @@ export async function LandingAuthSection() {
           <DemoRoleSwitcher activeSession={session} />
         </div>
         <div className="lg:col-span-5">
-          <EmailLoginForm />
+          <GoogleSignInCard initialAuthError={authError} />
         </div>
       </div>
     </section>

@@ -91,6 +91,9 @@ export async function switchDemoRoleAction(
       );
     }
 
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+
     const session: SkillGateSession = {
       userId,
       email,
@@ -233,6 +236,8 @@ export async function signInWithEmailAction(
         dbTrace,
       };
     }
+
+    await supabase.auth.signOut();
 
     const role: UserRole =
       dbUser.role === "recruiter" || dbUser.role === "admin"

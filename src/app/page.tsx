@@ -34,7 +34,20 @@ async function OverviewContent() {
   return <OverviewDashboard data={data} />;
 }
 
-export default function HomePage() {
+async function AuthSectionLoader({
+  searchParams,
+}: {
+  searchParams: Promise<{ auth_error?: string }>;
+}) {
+  const resolved = await searchParams;
+  return <LandingAuthSection authError={resolved.auth_error ?? null} />;
+}
+
+export default function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ auth_error?: string }>;
+}) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 py-8 sm:px-8">
       <Suspense fallback={<OverviewSkeleton />}>
@@ -42,7 +55,7 @@ export default function HomePage() {
       </Suspense>
 
       <Suspense fallback={<LandingAuthFallback />}>
-        <LandingAuthSection />
+        <AuthSectionLoader searchParams={searchParams} />
       </Suspense>
     </main>
   );

@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { signOutAction, switchDemoRoleAction } from "@/app/actions/auth";
 import { useSqlInspector } from "@/components/inspector/SqlInspectorProvider";
+import { createTraceEvent } from "@/lib/inspector/trace";
+import { createClient as createBrowserSupabase } from "@/lib/supabase/client";
 import { DEMO_PERSONAS, type SkillGateSession } from "@/types/auth";
 import type { UserRole } from "@/types/database";
 
@@ -124,6 +126,37 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
       logEvents(result.dbTrace);
       router.refresh();
     });
+  };
+
+  const handleGoogleSignIn = async () => {
+    setRoleMenuOpen(false);
+    try {
+      const supabase = createBrowserSupabase();
+      logEvents([
+        createTraceEvent(
+          "AUTH",
+          "supabase.auth.oauth",
+          "SIGN_IN_GOOGLE",
+          "Initiated Google OAuth sign-in from header menu"
+        ),
+      ]);
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+          queryParams: { prompt: "select_account" },
+        },
+      });
+      if (error) {
+        router.push(`/?auth_error=${encodeURIComponent(error.message)}#auth-switcher`);
+        return;
+      }
+      if (data?.url) {
+        window.location.assign(data.url);
+      }
+    } catch {
+      router.push("/#auth-switcher");
+    }
   };
 
   const isNavItemActive = (href: string) => {
@@ -338,7 +371,7 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
             </div>
 
             {/* Active User / Role Switcher Dropdown */}
-            <div ref={roleMenuRef} className="relative">
+            <div ref={roleMenuRef} className="relative flex items-center gap-2">
               <button
                 type="button"
                 disabled={isPending}
@@ -349,10 +382,22 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
                   {initials}
                 </span>
                 <span className="max-w-[110px] truncate">
-                  {session ? ROLE_LABELS[session.role] : "Switch Role"}
+                  {session ? ROLE_LABELS[session.role] : "Sign In"}
                 </span>
                 <ChevronDown className="h-3.5 w-3.5 text-[#756b60]" />
               </button>
+
+              {session && (
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={handleSignOut}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#dfc0b2] bg-[#fbf8f2] px-3 py-1.5 text-xs font-medium text-[#93401f] shadow-2xs transition hover:bg-[#f6e4dc] disabled:opacity-50"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Sign Out</span>
+                </button>
+              )}
 
               {roleMenuOpen && (
                 <div className="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-[#ded3c2] bg-[#fbf8f2] p-2 shadow-lg">
@@ -395,8 +440,21 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
                     );
                   })}
 
+                  <div className="mt-1.5 border-t border-[#ded3c2] pt-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void handleGoogleSignIn()}
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-[#2c241f] transition hover:bg-[#eee6d7]"
+                    >
+                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#e9dcc8] text-[10px] font-bold text-[#b9572d]">
+                        G
+                      </span>
+                      <span>Sign in with Google</span>
+                    </button>
+                  </div>
+
                   {session && (
-                    <div className="mt-1.5 border-t border-[#ded3c2] pt-1.5">
+                    <div className="mt-1 border-t border-[#ded3c2] pt-1">
                       <button
                         type="button"
                         onClick={handleSignOut}
