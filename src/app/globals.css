@@ -27,6 +27,10 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   background-color: var(--background);
@@ -37,4 +41,57 @@ body {
 ::selection {
   background-color: var(--sand);
   color: var(--text-primary);
+}
+
+@keyframes skillgate-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes skillgate-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skillgate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: skillgate-marquee 38s linear infinite;
+}
+
+.skillgate-marquee-container:hover .skillgate-marquee-track,
+.skillgate-marquee-container:focus-within .skillgate-marquee-track {
+  animation-play-state: paused;
+}
+
+.skillgate-hero-enter {
+  opacity: 0;
+  animation: skillgate-hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skillgate-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .skillgate-hero-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }

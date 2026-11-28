@@ -26,7 +26,7 @@ import { DEMO_PERSONAS, type SkillGateSession } from "@/types/auth";
 import type { UserRole } from "@/types/database";
 
 const NAV_LINKS = [
-  { href: "/", label: "Overview", icon: Home },
+  { href: "/dashboard", label: "Overview", icon: Home },
   { href: "/student", label: "Student Portal", icon: GraduationCap },
   { href: "/student/practice", label: "Mock Practice", icon: Mic },
   { href: "/recruiter", label: "Recruiter Portal", icon: Briefcase },
@@ -162,7 +162,7 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
   };
 
   const isNavItemActive = (href: string) => {
-    if (href === "/") return pathname === "/";
+    if (href === "/dashboard") return pathname === "/dashboard";
     if (href === "/student") {
       return pathname === "/student";
     }
