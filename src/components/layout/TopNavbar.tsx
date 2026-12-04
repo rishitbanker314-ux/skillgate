@@ -18,11 +18,19 @@ import {
   User,
   X,
 } from "lucide-react";
-import { signOutAction, switchDemoRoleAction } from "@/app/actions/auth";
+import {
+  resumeSupabaseSessionAction,
+  signOutAction,
+  switchDemoRoleAction,
+} from "@/app/actions/auth";
 import { useSqlInspector } from "@/components/inspector/SqlInspectorProvider";
 import { createTraceEvent } from "@/lib/inspector/trace";
 import { createClient as createBrowserSupabase } from "@/lib/supabase/client";
-import { DEMO_PERSONAS, type SkillGateSession } from "@/types/auth";
+import {
+  DEMO_PERSONAS,
+  type BackgroundAccountSummary,
+  type SkillGateSession,
+} from "@/types/auth";
 import type { UserRole } from "@/types/database";
 
 const NAV_LINKS = [
@@ -69,7 +77,13 @@ export function NavbarFallback() {
   );
 }
 
-export function TopNavbar({ session }: { session: SkillGateSession | null }) {
+export function TopNavbar({
+  session,
+  backgroundAccount = null,
+}: {
+  session: SkillGateSession | null;
+  backgroundAccount?: BackgroundAccountSummary | null;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const { logEvents, toggleOpen } = useSqlInspector();
@@ -125,6 +139,15 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
     setRoleMenuOpen(false);
     startTransition(async () => {
       const result = await signOutAction();
+      logEvents(result.dbTrace);
+      router.refresh();
+    });
+  };
+
+  const handleResumeGoogle = () => {
+    setRoleMenuOpen(false);
+    startTransition(async () => {
+      const result = await resumeSupabaseSessionAction();
       logEvents(result.dbTrace);
       router.refresh();
     });
@@ -431,6 +454,38 @@ export function TopNavbar({ session }: { session: SkillGateSession | null }) {
                         <User className="h-3 w-3" />
                         <span>View Profile &amp; Links</span>
                       </Link>
+                    </div>
+                  )}
+
+                  {backgroundAccount && (
+                    <div className="mb-1.5 border-b border-[#ded3c2] pb-1.5">
+                      <button
+                        type="button"
+                        onClick={handleResumeGoogle}
+                        className="flex w-full cursor-pointer items-center gap-2 rounded-xl border border-[#c2c8a3] bg-[#d9ddc2]/55 px-3 py-2 text-left text-xs transition hover:bg-[#d9ddc2]"
+                      >
+                        {backgroundAccount.avatarUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={backgroundAccount.avatarUrl}
+                            alt={backgroundAccount.displayName}
+                            referrerPolicy="no-referrer"
+                            className="h-6 w-6 shrink-0 rounded-full object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#687343] text-[10px] font-bold text-[#fbf8f2]">
+                            {backgroundAccount.displayName.charAt(0).toUpperCase()}
+                          </span>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-semibold text-[#2c241f]">
+                            Resume {backgroundAccount.displayName}
+                          </p>
+                          <p className="truncate text-[10px] text-[#535931]">
+                            Your signed-in {backgroundAccount.role} account
+                          </p>
+                        </div>
+                      </button>
                     </div>
                   )}
 

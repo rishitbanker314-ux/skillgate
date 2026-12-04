@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { DemoRoleSwitcher } from "@/components/auth/DemoRoleSwitcher";
 import { RecruiterPortalClient } from "@/components/recruiter/RecruiterPortalClient";
+import { getBackgroundSupabaseAccount } from "@/lib/auth/session";
 import { loadRecruiterPortalData } from "@/lib/recruiter/data";
 
 function RecruiterSkeleton() {
@@ -13,7 +14,10 @@ function RecruiterSkeleton() {
 }
 
 async function RecruiterPortalContent() {
-  const data = await loadRecruiterPortalData();
+  const [data, backgroundAccount] = await Promise.all([
+    loadRecruiterPortalData(),
+    getBackgroundSupabaseAccount(),
+  ]);
 
   if (!data.session || data.session.role !== "recruiter" || !data.company) {
     return (
@@ -29,7 +33,10 @@ async function RecruiterPortalContent() {
           </p>
         </div>
 
-        <DemoRoleSwitcher activeSession={data.session} />
+        <DemoRoleSwitcher
+          activeSession={data.session}
+          backgroundAccount={backgroundAccount}
+        />
       </main>
     );
   }

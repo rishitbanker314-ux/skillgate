@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AdminPortalClient } from "@/components/admin/AdminPortalClient";
 import { DemoRoleSwitcher } from "@/components/auth/DemoRoleSwitcher";
+import { getBackgroundSupabaseAccount } from "@/lib/auth/session";
 import { loadAdminPortalData } from "@/lib/admin/data";
 
 function AdminSkeleton() {
@@ -14,7 +15,10 @@ function AdminSkeleton() {
 }
 
 async function AdminPortalContent() {
-  const data = await loadAdminPortalData();
+  const [data, backgroundAccount] = await Promise.all([
+    loadAdminPortalData(),
+    getBackgroundSupabaseAccount(),
+  ]);
 
   if (!data.session || data.session.role !== "admin") {
     return (
@@ -30,7 +34,10 @@ async function AdminPortalContent() {
           </p>
         </div>
 
-        <DemoRoleSwitcher activeSession={data.session} />
+        <DemoRoleSwitcher
+          activeSession={data.session}
+          backgroundAccount={backgroundAccount}
+        />
       </main>
     );
   }

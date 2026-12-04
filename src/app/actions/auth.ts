@@ -573,9 +573,6 @@ export async function switchDemoRoleAction(
       );
     }
 
-    const supabase = await createClient();
-    await supabase.auth.signOut();
-
     const session: SkillGateSession = {
       userId,
       email,
@@ -586,13 +583,14 @@ export async function switchDemoRoleAction(
       avatarUrl: profile.avatarUrl,
     };
 
+    // Preserve any active Google/Supabase Auth session cookies so the user is not signed out
     await persistSessionCookie(session);
     dbTrace.push(
       createTraceEvent(
         "AUTH",
         SESSION_COOKIE_NAME,
         "SET_COOKIE",
-        `Switched demo session to ${role} (${session.displayName})`
+        `Switched demo view to ${role} (${session.displayName})`
       )
     );
 
@@ -602,6 +600,86 @@ export async function switchDemoRoleAction(
     const message =
       err instanceof Error ? err.message : "Failed to switch demo role.";
     return { ok: false, session: null, error: message, dbTrace };
+  }
+}
+
+/**
+ * Clears the temporary Demo Role Switcher cookie so the user's underlying
+ * signed-in Google / Supabase Auth account becomes active again immediately.
+ */
+export async function resumeSupabaseSessionAction(): Promise<AuthActionResult> {
+  const dbTrace: DbTraceEvent[] = [];
+
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(SESSION_COOKIE_NAME);
+
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return {
+        ok: false,
+        session: null,
+        error: "No active Google or Supabase session found to resume.",
+        dbTrace,
+      };
+    }
+
+    const email = user.email ?? `${user.id}@skillgate.local`;
+    const metaFullName =
+      typeof user.user_metadata?.full_name === "string"
+        ? user.user_metadata.full_name
+        : null;
+    const admin = createAdminClient();
+    const { data: appUser } = await admin
+      .from("users")
+      .select("role")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    const role: UserRole =
+      appUser?.role === "recruiter" || appUser?.role === "admin"
+        ? appUser.role
+        : "student";
+    const profile = await resolveProfileSummary(
+      user.id,
+      role,
+      email,
+      metaFullName
+    );
+
+    const session: SkillGateSession = {
+      userId: user.id,
+      email,
+      role,
+      displayName: profile.displayName,
+      subtitle: profile.subtitle,
+      authMode: "supabase",
+      avatarUrl: profile.avatarUrl,
+    };
+
+    dbTrace.push(
+      createTraceEvent(
+        "AUTH",
+        "supabase.auth",
+        "RESUME_SESSION",
+        `Resumed signed-in account (${email})`
+      )
+    );
+
+    revalidatePath("/", "layout");
+    return { ok: true, session, dbTrace };
+  } catch (err) {
+    return {
+      ok: false,
+      session: null,
+      error:
+        err instanceof Error ? err.message : "Failed to resume signed-in account.",
+      dbTrace,
+    };
   }
 }
 
@@ -752,8 +830,6 @@ export async function signInWithEmailAction(
         dbTrace,
       };
     }
-
-    await supabase.auth.signOut();
 
     const role: UserRole =
       dbUser.role === "recruiter" || dbUser.role === "admin"

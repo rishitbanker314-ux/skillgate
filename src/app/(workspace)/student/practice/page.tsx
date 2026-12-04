@@ -3,6 +3,7 @@ import { DemoRoleSwitcher } from "@/components/auth/DemoRoleSwitcher";
 import { SqlInspectorHydrator } from "@/components/inspector/SqlInspectorHydrator";
 import { MockInterviewClient } from "@/components/interview/MockInterviewClient";
 import { loadPracticeInterviewData } from "@/lib/assessments/interview";
+import { getBackgroundSupabaseAccount } from "@/lib/auth/session";
 
 function PracticeSkeleton() {
   return (
@@ -14,7 +15,10 @@ function PracticeSkeleton() {
 }
 
 async function PracticeInterviewContent() {
-  const context = await loadPracticeInterviewData();
+  const [context, backgroundAccount] = await Promise.all([
+    loadPracticeInterviewData(),
+    getBackgroundSupabaseAccount(),
+  ]);
 
   if (!context.session || context.session.role !== "student") {
     return (
@@ -30,7 +34,10 @@ async function PracticeInterviewContent() {
           </p>
         </div>
 
-        <DemoRoleSwitcher activeSession={context.session} />
+        <DemoRoleSwitcher
+          activeSession={context.session}
+          backgroundAccount={backgroundAccount}
+        />
       </main>
     );
   }

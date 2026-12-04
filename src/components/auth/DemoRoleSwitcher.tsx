@@ -11,9 +11,16 @@ import {
   Loader2,
   ShieldCheck,
 } from "lucide-react";
-import { switchDemoRoleAction } from "@/app/actions/auth";
+import {
+  resumeSupabaseSessionAction,
+  switchDemoRoleAction,
+} from "@/app/actions/auth";
 import { useSqlInspector } from "@/components/inspector/SqlInspectorProvider";
-import { DEMO_PERSONAS, type SkillGateSession } from "@/types/auth";
+import {
+  DEMO_PERSONAS,
+  type BackgroundAccountSummary,
+  type SkillGateSession,
+} from "@/types/auth";
 import type { UserRole } from "@/types/database";
 
 const ROLE_ICONS: Record<UserRole, typeof GraduationCap> = {
@@ -30,8 +37,10 @@ const ROLE_ICON_BG: Record<UserRole, string> = {
 
 export function DemoRoleSwitcher({
   activeSession,
+  backgroundAccount = null,
 }: {
   activeSession: SkillGateSession | null;
+  backgroundAccount?: BackgroundAccountSummary | null;
 }) {
   const router = useRouter();
   const { logEvents } = useSqlInspector();
@@ -53,6 +62,19 @@ export function DemoRoleSwitcher({
         return;
       }
 
+      router.refresh();
+    });
+  };
+
+  const handleResumeBackground = () => {
+    setError(null);
+    startTransition(async () => {
+      const result = await resumeSupabaseSessionAction();
+      logEvents(result.dbTrace);
+      if (!result.ok) {
+        setError(result.error ?? "Failed to resume signed-in account.");
+        return;
+      }
       router.refresh();
     });
   };
@@ -83,6 +105,44 @@ export function DemoRoleSwitcher({
           </Link>
         )}
       </div>
+
+      {backgroundAccount && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#c2c8a3] bg-[#d9ddc2]/55 px-4 py-3 text-xs">
+          <div className="flex min-w-0 items-center gap-2.5">
+            {backgroundAccount.avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={backgroundAccount.avatarUrl}
+                alt={backgroundAccount.displayName}
+                referrerPolicy="no-referrer"
+                className="h-7 w-7 shrink-0 rounded-full border border-[#c2c8a3] object-cover"
+              />
+            ) : (
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#687343] font-semibold text-[#fbf8f2]">
+                {backgroundAccount.displayName.charAt(0).toUpperCase()}
+              </span>
+            )}
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-[#2c241f]">
+                Your account ({backgroundAccount.displayName}) is still signed in
+              </p>
+              <p className="truncate text-[11px] text-[#535931]">
+                {backgroundAccount.email} • {backgroundAccount.role}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={handleResumeBackground}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#687343] px-3 py-1.5 text-xs font-semibold text-[#fbf8f2] transition hover:bg-[#535931] disabled:opacity-50"
+          >
+            <span>Resume My Account</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
 
       {error && (
         <div className="mb-4 rounded-xl border border-[#dfc0b2] bg-[#f6e4dc] px-3.5 py-2.5 text-xs text-[#93401f]">

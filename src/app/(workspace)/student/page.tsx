@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { DemoRoleSwitcher } from "@/components/auth/DemoRoleSwitcher";
 import { StudentPortalClient } from "@/components/student/StudentPortalClient";
+import { getBackgroundSupabaseAccount } from "@/lib/auth/session";
 import { loadStudentPortalData } from "@/lib/student/data";
 
 function StudentPortalSkeleton() {
@@ -16,7 +17,10 @@ function StudentPortalSkeleton() {
 }
 
 async function StudentPortalContent() {
-  const data = await loadStudentPortalData();
+  const [data, backgroundAccount] = await Promise.all([
+    loadStudentPortalData(),
+    getBackgroundSupabaseAccount(),
+  ]);
 
   if (!data.session || data.session.role !== "student" || !data.student) {
     return (
@@ -27,12 +31,19 @@ async function StudentPortalContent() {
           </h1>
           <p className="mt-1 text-xs text-[#756b60]">
             {data.session
-              ? `You are currently signed in as ${data.session.displayName} (${data.session.role}). Switch to the Sample Student role below to inspect the Student Portal.`
+              ? `You are currently viewing as ${data.session.displayName} (${data.session.role}). ${
+                  backgroundAccount
+                    ? `Click "Resume My Account" below to return to ${backgroundAccount.displayName}, or switch to Sample Student.`
+                    : "Switch to the Sample Student role below to inspect the Student Portal."
+                }`
               : "No active session found. Choose Sample Student below to open the Student Portal."}
           </p>
         </div>
 
-        <DemoRoleSwitcher activeSession={data.session} />
+        <DemoRoleSwitcher
+          activeSession={data.session}
+          backgroundAccount={backgroundAccount}
+        />
       </main>
     );
   }

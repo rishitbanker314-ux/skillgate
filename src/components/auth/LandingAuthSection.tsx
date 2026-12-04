@@ -4,6 +4,7 @@ import { DemoRoleSwitcher } from "@/components/auth/DemoRoleSwitcher";
 import { GoogleSignInCard } from "@/components/auth/GoogleSignInCard";
 import {
   getActiveSession,
+  getBackgroundSupabaseAccount,
   PENDING_REG_COOKIE_NAME,
 } from "@/lib/auth/session";
 import { getExtendedProfile } from "@/lib/profile/store";
@@ -35,8 +36,11 @@ export async function LandingAuthSection({
 }: {
   authError?: string | null;
 }) {
-  const session = await getActiveSession();
-  const cookieStore = await cookies();
+  const [session, backgroundAccount, cookieStore] = await Promise.all([
+    getActiveSession(),
+    getBackgroundSupabaseAccount(),
+    cookies(),
+  ]);
   const initialRegistration = parsePendingCookie(
     cookieStore.get(PENDING_REG_COOKIE_NAME)?.value
   );
@@ -84,7 +88,10 @@ export async function LandingAuthSection({
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-6">
-          <DemoRoleSwitcher activeSession={session} />
+          <DemoRoleSwitcher
+            activeSession={session}
+            backgroundAccount={backgroundAccount}
+          />
         </div>
         <div className="min-w-0 lg:col-span-6">
           <GoogleSignInCard

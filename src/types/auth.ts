@@ -12,6 +12,13 @@ export interface SkillGateSession {
   avatarUrl?: string | null;
 }
 
+export interface BackgroundAccountSummary {
+  email: string;
+  displayName: string;
+  role: UserRole;
+  avatarUrl?: string | null;
+}
+
 export interface ExtendedProfileData {
   fullName?: string;
   avatarUrl?: string | null;
